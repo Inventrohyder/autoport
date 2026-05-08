@@ -27,7 +27,10 @@ import { withBase } from "@/lib/paths";
     <div class="container service-stack">
       {services.map((service) => (
         <a class="service-card" href={withBase(`/${service.slug}`)}>
-          <div class="service-image angle-frame"><img src={service.hero} alt="" loading="lazy" /></div>
+          <div class="service-image angle-frame" data-image-frame>
+            <img src={service.hero} alt="" loading="lazy" decoding="async" data-safe-image />
+            <span class="image-fallback-label" aria-hidden="true">{service.title}</span>
+          </div>
           <span>{service.number}</span>
           <div>
             <h3>{service.title}</h3>
@@ -139,14 +142,14 @@ import { withBase } from "@/lib/paths";
     gap: 0;
     margin: 0;
     padding: 0;
-    border-top: 1px solid color-mix(in oklch, var(--surface) 18%, transparent);
+    border-top: 1px solid color-mix(in oklch, var(--on-ink) 18%, transparent);
     list-style: none;
   }
 
   .feature-band li {
     padding-block: 1.1rem;
-    border-bottom: 1px solid color-mix(in oklch, var(--surface) 18%, transparent);
-    color: color-mix(in oklch, var(--surface) 82%, transparent);
+    border-bottom: 1px solid color-mix(in oklch, var(--on-ink) 18%, transparent);
+    color: color-mix(in oklch, var(--on-ink) 82%, transparent);
     font-weight: 750;
     line-height: 1.55;
   }

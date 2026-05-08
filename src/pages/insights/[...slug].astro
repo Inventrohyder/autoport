@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import CtaBand from "@/components/CtaBand.astro";
+import { createArticleNode } from "@/lib/schema";
 
 export async function getStaticPaths() {
   const posts = await getCollection("insights");
@@ -13,9 +14,19 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).toString();
+const articleSchema = createArticleNode({
+  siteUrl: Astro.site ?? Astro.url.origin,
+  canonical,
+  title: post.data.title,
+  description: post.data.description,
+  publishDate: post.data.publishDate,
+  category: post.data.category,
+  service: post.data.service,
+});
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description}>
+<BaseLayout title={post.data.title} description={post.data.description} mainEntity={articleSchema}>
   <article class="article">
     <div class="container article-inner">
       <a class="back" href="../">Insights</a>

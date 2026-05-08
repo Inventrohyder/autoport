@@ -19,8 +19,9 @@ const { title, description, image, imageAlt = "", align = "split", eyebrow = "Au
       <p class="lead">{description}</p>
     </div>
     {image && (
-      <div class="angle-frame hero-media">
-        <img src={image} alt={imageAlt} loading="eager" />
+      <div class="angle-frame hero-media" data-image-frame>
+        <img src={image} alt={imageAlt} loading="eager" decoding="async" data-safe-image />
+        <span class="image-fallback-label" aria-hidden="true">{eyebrow}</span>
       </div>
     )}
   </div>

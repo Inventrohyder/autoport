@@ -2,6 +2,8 @@
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import { assets, company } from "@/data/site";
+import { withBase } from "@/lib/paths";
+import { buildStructuredData, safeJsonLd, type JsonLdNode } from "@/lib/schema";
 import { GOOGLE_TAG_ID } from "@/lib/webflow";
 import "@/styles/global.css";
 
@@ -10,11 +12,38 @@ interface Props {
   description: string;
   image?: string;
   noIndex?: boolean;
+  pageType?: string | string[];
+  breadcrumbs?: readonly { name: string; path: string }[];
+  mainEntity?: JsonLdNode;
+  extraSchema?: readonly JsonLdNode[];
 }
 
-const { title, description, image = assets.hero, noIndex = false } = Astro.props;
+const {
+  title,
+  description,
+  image = assets.hero,
+  noIndex = false,
+  pageType,
+  breadcrumbs,
+  mainEntity,
+  extraSchema,
+} = Astro.props;
 const pageTitle = title.includes(company.name) ? title : `${title} | ${company.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).toString();
+const structuredData = noIndex
+  ? undefined
+  : buildStructuredData({
+      siteUrl: Astro.site ?? Astro.url.origin,
+      canonical,
+      pageTitle,
+      description,
+      image,
+      pathname: Astro.url.pathname,
+      pageType,
+      breadcrumbs,
+      mainEntity,
+      extraNodes: extraSchema,
+    });
 ---
 
 <!doctype html>
@@ -25,7 +54,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).to
     <meta name="description" content={description} />
     {noIndex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href={assets.favicon} />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <link rel="icon" type="image/png" href={withBase("/favicon.png")} />
+    <link rel="apple-touch-icon" href={withBase("/favicon.png")} />
+    <link rel="shortcut icon" href={withBase("/favicon.png")} />
+    <link rel="mask-icon" href={withBase("/favicon.svg")} color="#1a9f3d" />
+    <meta name="theme-color" content="#071824" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -36,6 +70,49 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).to
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
     <meta name="twitter:card" content="summary_large_image" />
+    {structuredData && <script is:inline type="application/ld+json" set:html={safeJsonLd(structuredData)} />}
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const storageKey = "autoports-theme";
+        const media = window.matchMedia("(prefers-color-scheme: dark)");
+        const validModes = new Set(["system", "light", "dark"]);
+        const getMode = () => {
+          const savedTheme = localStorage.getItem(storageKey);
+          return validModes.has(savedTheme) ? savedTheme : "system";
+        };
+        const applyTheme = () => {
+          const mode = getMode();
+          const resolvedTheme = mode === "system" ? (media.matches ? "dark" : "light") : mode;
+          root.classList.toggle("dark", resolvedTheme === "dark");
+          root.dataset.themeMode = mode;
+          root.dataset.themeResolved = resolvedTheme;
+          window.dispatchEvent(new CustomEvent("autoports-theme-change", { detail: { mode, resolvedTheme } }));
+        };
+
+        root.classList.add("js");
+        applyTheme();
+        window.__autoportsApplyTheme = applyTheme;
+        media.addEventListener("change", applyTheme);
+
+        window.addEventListener(
+          "error",
+          (event) => {
+            const image = event.target;
+            if (!(image instanceof HTMLImageElement)) return;
+
+            const frame = image.closest("[data-image-frame]");
+            if (frame) {
+              frame.classList.add("image-failed");
+              return;
+            }
+
+            image.dataset.brokenImage = "true";
+          },
+          true,
+        );
+      })();
+    </script>
     <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG_ID}`}></script>
     <script is:inline define:vars={{ GOOGLE_TAG_ID }}>
       window.dataLayer = window.dataLayer || [];
@@ -51,5 +128,30 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).to
       <slot />
     </main>
     <Footer />
+    <script is:inline>
+      (() => {
+        const revealItems = [...document.querySelectorAll("[data-reveal]")];
+        if (!revealItems.length) return;
+
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion || !("IntersectionObserver" in window)) {
+          revealItems.forEach((item) => item.classList.add("is-visible"));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            });
+          },
+          { rootMargin: "0px 0px -12% 0px", threshold: 0.18 },
+        );
+
+        revealItems.forEach((item) => observer.observe(item));
+      })();
+    </script>
   </body>
 </html>

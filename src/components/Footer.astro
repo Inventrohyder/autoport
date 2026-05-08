@@ -6,7 +6,7 @@ import { withBase } from "@/lib/paths";
 ---
 
 <footer class="footer">
-  <img class="footer-map" src={assets.footerMap} alt="" loading="lazy" />
+  <img class="footer-map" src={assets.footerMap} alt="" loading="lazy" decoding="async" />
   <div class="container footer-inner">
     <div class="footer-brand">
       <Logo tone="dark" />
@@ -23,7 +23,7 @@ import { withBase } from "@/lib/paths";
       {services.map((service) => <a href={withBase(`/${service.slug}`)}>{service.title}</a>)}
     </nav>
   </div>
-  <img class="footer-container" src={assets.container} alt="" loading="lazy" />
+  <img class="footer-container" src={assets.container} alt="" loading="lazy" decoding="async" />
   <div class="container footer-bottom">
     <p>{company.legalName} Copyright © 2026</p>
   </div>
@@ -36,10 +36,10 @@ import { withBase } from "@/lib/paths";
     padding-top: clamp(3.5rem, 7vw, 6rem);
     background:
       linear-gradient(90deg, color-mix(in oklch, var(--green) 12%, transparent) 1px, transparent 1px),
-      linear-gradient(180deg, color-mix(in oklch, var(--surface) 6%, transparent) 1px, transparent 1px),
-      var(--navy-strong);
+      linear-gradient(180deg, color-mix(in oklch, var(--on-ink) 6%, transparent) 1px, transparent 1px),
+      var(--ink-surface);
     background-size: 54px 54px;
-    color: var(--surface);
+    color: var(--on-ink);
     isolation: isolate;
   }
 
@@ -48,7 +48,7 @@ import { withBase } from "@/lib/paths";
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(90deg, color-mix(in oklch, var(--navy-strong) 96%, transparent), color-mix(in oklch, var(--navy-strong) 74%, transparent));
+    background: linear-gradient(90deg, color-mix(in oklch, var(--ink-surface) 96%, transparent), color-mix(in oklch, var(--ink-surface) 74%, transparent));
   }
 
   .footer-map {
@@ -84,7 +84,7 @@ import { withBase } from "@/lib/paths";
   .footer-brand p {
     max-width: 30rem;
     margin: 0;
-    color: color-mix(in oklch, var(--surface) 78%, transparent);
+    color: color-mix(in oklch, var(--on-ink) 78%, transparent);
     font-weight: 650;
     line-height: 1.65;
   }
@@ -93,10 +93,10 @@ import { withBase } from "@/lib/paths";
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
-    color: var(--surface);
+    color: var(--on-ink);
     font-weight: 850;
     text-decoration: underline;
-    text-decoration-color: color-mix(in oklch, var(--surface) 35%, transparent);
+    text-decoration-color: color-mix(in oklch, var(--on-ink) 35%, transparent);
     text-underline-offset: 0.25rem;
   }
 
@@ -120,7 +120,7 @@ import { withBase } from "@/lib/paths";
   }
 
   .footer-links a {
-    color: color-mix(in oklch, var(--surface) 82%, transparent);
+    color: color-mix(in oklch, var(--on-ink) 82%, transparent);
     font-weight: 750;
   }
 
@@ -137,7 +137,7 @@ import { withBase } from "@/lib/paths";
     max-height: 20rem;
     object-fit: contain;
     opacity: 0.52;
-    filter: drop-shadow(0 28px 48px color-mix(in oklch, var(--navy-strong) 55%, transparent));
+    filter: drop-shadow(0 28px 48px color-mix(in oklch, var(--ink-surface) 55%, transparent));
     pointer-events: none;
   }
 
@@ -146,8 +146,8 @@ import { withBase } from "@/lib/paths";
     z-index: 2;
     margin-top: 3.5rem;
     padding-block: 1.2rem;
-    border-top: 1px solid color-mix(in oklch, var(--surface) 14%, transparent);
-    color: color-mix(in oklch, var(--surface) 70%, transparent);
+    border-top: 1px solid color-mix(in oklch, var(--on-ink) 14%, transparent);
+    color: color-mix(in oklch, var(--on-ink) 70%, transparent);
     font-size: 0.9rem;
   }
 

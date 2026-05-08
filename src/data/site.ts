@@ -14,10 +14,10 @@ export const company = {
 
 export const assets = {
   logo: "https://cdn.prod.website-files.com/67225228bdbde66b696d4c58/6740530adb4f75e919296d7a_logo.svg",
-  favicon: "https://cdn.prod.website-files.com/67225228bdbde66b696d4c58/672f012309fe44d51625cb55_autoports-wheel-favicon.png",
+  favicon: withBase("/favicon.svg"),
   hero: "https://cdn.prod.website-files.com/67225228bdbde66b696d4c58/67225228bdbde66b696d4d2e_hero-01.avif",
   aboutHero: "https://cdn.prod.website-files.com/67225228bdbde66b696d4c58/67225228bdbde66b696d4d98_About-Hero-01.avif",
-  cfsHero: "https://cdn.prod.website-files.com/67225228bdbde66b696d4c58/67225228bdbde66b696d4d9f_service-hero-01.avif",
+  cfsHero: "https://cdn.prod.website-files.com/67225228bdbde66b696d4c58/67225228bdbde66b696d4d2e_hero-01.avif",
   breakbulkHero: "https://cdn.prod.website-files.com/67225228bdbde66b696d4c58/67225228bdbde66b696d4ddb_service-01.avif",
   projectHero: "https://cdn.prod.website-files.com/67225228bdbde66b696d4c58/67225228bdbde66b696d4d49_service-03.avif",
   warehouseHero: "https://cdn.prod.website-files.com/67225228bdbde66b696d4c58/67225228bdbde66b696d4dbf_about-03.avif",

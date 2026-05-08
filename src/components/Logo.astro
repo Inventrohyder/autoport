@@ -3,17 +3,20 @@ import { assets, company } from "@/data/site";
 import { withBase } from "@/lib/paths";
 
 const darkLogo = withBase("/assets/autoports-logo-dark.svg");
-const { tone = "light" } = Astro.props as { tone?: "light" | "dark" };
+const { tone = "auto" } = Astro.props as { tone?: "auto" | "light" | "dark" };
+const logoSrc = tone === "dark" ? darkLogo : assets.logo;
+const logoAlt = tone === "dark" ? "" : "Autoports Freight Terminals";
 ---
 
-<a class="logo" href={withBase("/")} aria-label={`${company.name} home`}>
-  {tone === "light" ? (
-    <img class="logo-light" src={assets.logo} alt="Autoports Freight Terminals" />
-  ) : (
-    <span class="logo-dark" aria-hidden="true">
-    <img src={darkLogo} alt="" />
-    </span>
-  )}
+<a class:list={["logo", `tone-${tone}`]} href={withBase("/")} aria-label={`${company.name} home`}>
+  <img
+    class="logo-image"
+    src={logoSrc}
+    alt={logoAlt}
+    data-logo-image={tone === "auto" ? "true" : undefined}
+    data-light-src={tone === "auto" ? assets.logo : undefined}
+    data-dark-src={tone === "auto" ? darkLogo : undefined}
+  />
 </a>
 
 <style>
@@ -30,26 +33,16 @@ const { tone = "light" } = Astro.props as { tone?: "light" | "dark" };
     transform: translateY(-1px);
   }
 
-  .logo-light {
+  .logo-image {
     width: 10rem;
     height: auto;
   }
 
-  .logo-dark {
-    display: inline-flex;
-    width: 10rem;
-    overflow: hidden;
-    border: 1px solid color-mix(in oklch, var(--surface) 12%, transparent);
-    border-radius: 4px;
-    background: var(--navy-strong);
-    line-height: 0;
-  }
-
-  .logo-dark img {
-    display: block;
-    width: 10rem;
-    height: auto;
-    border-radius: inherit;
+  .tone-dark .logo-image,
+  :global(.dark) .tone-auto .logo-image {
+    border: 1px solid color-mix(in oklch, var(--on-ink) 16%, transparent);
+    border-radius: var(--radius-tight);
+    background: var(--ink-surface);
   }
 
   @media (max-width: 640px) {
@@ -57,15 +50,7 @@ const { tone = "light" } = Astro.props as { tone?: "light" | "dark" };
       min-width: 8.75rem;
     }
 
-    .logo-light {
-      width: 8.2rem;
-    }
-
-    .logo-dark {
-      width: 8.2rem;
-    }
-
-    .logo-dark img {
+    .logo-image {
       width: 8.2rem;
     }
   }

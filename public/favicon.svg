@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Autoports">
+  <rect width="64" height="64" rx="12" fill="#071824"/>
+  <path fill="#31a83f" d="M13 48 28 15h8l15 33H40l-2.7-6.7H26.4L23.8 48H13Zm16.1-14h5.5L32 26.7 29.1 34Z"/>
+  <circle cx="32" cy="32" r="10.4" fill="none" stroke="#eaf4f7" stroke-width="2.6"/>
+  <circle cx="32" cy="32" r="3" fill="#eaf4f7"/>
+  <path stroke="#eaf4f7" stroke-linecap="round" stroke-width="2.2" d="M32 18.8v6.8M32 38.4v6.8M18.8 32h6.8M38.4 32h6.8M22.7 22.7l4.8 4.8M36.5 36.5l4.8 4.8M41.3 22.7l-4.8 4.8M27.5 36.5l-4.8 4.8"/>
+</svg>

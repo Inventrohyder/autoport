@@ -1,5 +1,5 @@
 ---
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, Monitor, Moon, Sun, X } from "lucide-react";
 import Logo from "@/components/Logo.astro";
 import { company, navItems, services } from "@/data/site";
 import { withBase } from "@/lib/paths";
@@ -44,6 +44,17 @@ const servicesActive = currentPath.includes("services") || services.some((servic
       <a class:list={["nav-link", { active: isActive("/insights") }]} href={withBase("/insights")}>Insights</a>
     </nav>
     <div class="header-actions">
+      <div class="theme-control header-theme-control" role="group" aria-label="Color theme">
+        <button class="theme-option" type="button" aria-label="Use system color theme" data-theme-option="system">
+          <Monitor size={17} strokeWidth={2.5} />
+        </button>
+        <button class="theme-option" type="button" aria-label="Use light mode" data-theme-option="light">
+          <Sun size={17} strokeWidth={2.5} />
+        </button>
+        <button class="theme-option" type="button" aria-label="Use dark mode" data-theme-option="dark">
+          <Moon size={17} strokeWidth={2.5} />
+        </button>
+      </div>
       <a class="button button-dark header-cta" href={withBase("/contact")}>Start a request</a>
       <button class="mobile-menu-button" type="button" aria-label="Open menu" aria-expanded="false" data-menu-button>
         <Menu className="menu-icon" size={22} strokeWidth={2.4} />
@@ -57,6 +68,20 @@ const servicesActive = currentPath.includes("services") || services.some((servic
       <div class="mobile-services" aria-label="Service links">
         {services.map((service) => <a href={withBase(`/${service.slug}`)}>{service.number}. {service.title}</a>)}
       </div>
+      <div class="mobile-theme">
+        <span>Theme</span>
+        <div class="theme-control" role="group" aria-label="Color theme">
+          <button class="theme-option" type="button" aria-label="Use system color theme" data-theme-option="system">
+            <Monitor size={17} strokeWidth={2.5} />
+          </button>
+          <button class="theme-option" type="button" aria-label="Use light mode" data-theme-option="light">
+            <Sun size={17} strokeWidth={2.5} />
+          </button>
+          <button class="theme-option" type="button" aria-label="Use dark mode" data-theme-option="dark">
+            <Moon size={17} strokeWidth={2.5} />
+          </button>
+        </div>
+      </div>
     </nav>
   </div>
 </header>
@@ -64,12 +89,65 @@ const servicesActive = currentPath.includes("services") || services.some((servic
 <script>
   const menuButton = document.querySelector("[data-menu-button]");
   const mobilePanel = document.querySelector("[data-mobile-panel]");
+  const themeOptions = [...document.querySelectorAll("[data-theme-option]")];
+  const doc = document.documentElement;
+  const storageKey = "autoports-theme";
+  type ThemeMode = "system" | "light" | "dark";
+  const validModes = new Set<ThemeMode>(["system", "light", "dark"]);
+  const themeWindow = window as typeof window & { __autoportsApplyTheme?: () => void };
 
   function setOpen(open: boolean) {
     mobilePanel?.classList.toggle("open", open);
     menuButton?.setAttribute("aria-expanded", open ? "true" : "false");
     menuButton?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   }
+
+  function getMode() {
+    const savedTheme = localStorage.getItem(storageKey);
+    return savedTheme && validModes.has(savedTheme as ThemeMode) ? (savedTheme as ThemeMode) : "system";
+  }
+
+  function syncThemeControl() {
+    const mode = doc.dataset.themeMode || getMode();
+    const isDark = doc.classList.contains("dark");
+
+    themeOptions.forEach((option) => {
+      const isActive = option.getAttribute("data-theme-option") === mode;
+      option.setAttribute("aria-pressed", isActive ? "true" : "false");
+    });
+
+    document.querySelectorAll("[data-logo-image]").forEach((logo) => {
+      if (!(logo instanceof HTMLImageElement)) return;
+      const nextSrc = isDark ? logo.dataset.darkSrc : logo.dataset.lightSrc;
+      if (nextSrc && logo.getAttribute("src") !== nextSrc) logo.setAttribute("src", nextSrc);
+      logo.alt = isDark ? "" : "Autoports Freight Terminals";
+    });
+  }
+
+  function setTheme(mode: string) {
+    if (!validModes.has(mode as ThemeMode)) return;
+    const nextMode = mode as ThemeMode;
+    localStorage.setItem(storageKey, nextMode);
+    if (typeof themeWindow.__autoportsApplyTheme === "function") {
+      themeWindow.__autoportsApplyTheme();
+    } else {
+      const isDark = nextMode === "system" ? window.matchMedia("(prefers-color-scheme: dark)").matches : nextMode === "dark";
+      doc.classList.toggle("dark", isDark);
+      doc.dataset.themeMode = nextMode;
+      doc.dataset.themeResolved = isDark ? "dark" : "light";
+    }
+    syncThemeControl();
+  }
+
+  syncThemeControl();
+
+  themeOptions.forEach((option) => {
+    option.addEventListener("click", () => {
+      setTheme(option.getAttribute("data-theme-option") || "system");
+    });
+  });
+
+  window.addEventListener("autoports-theme-change", syncThemeControl);
 
   menuButton?.addEventListener("click", () => {
     setOpen(!mobilePanel?.classList.contains("open"));
@@ -90,10 +168,14 @@ const servicesActive = currentPath.includes("services") || services.some((servic
     backdrop-filter: blur(16px);
   }
 
+  :global(.dark) .site-header {
+    background: color-mix(in oklch, var(--background) 88%, transparent);
+  }
+
   .header-strip {
     border-bottom: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
-    background: color-mix(in oklch, var(--navy-strong) 96%, var(--green));
-    color: var(--surface);
+    background: color-mix(in oklch, var(--ink-surface) 96%, var(--green));
+    color: var(--on-ink);
     font-size: 0.78rem;
     font-weight: 800;
   }
@@ -107,7 +189,7 @@ const servicesActive = currentPath.includes("services") || services.some((servic
   }
 
   .strip-inner span {
-    color: color-mix(in oklch, var(--surface) 78%, transparent);
+    color: color-mix(in oklch, var(--on-ink) 78%, transparent);
   }
 
   .strip-inner a {
@@ -150,6 +232,46 @@ const servicesActive = currentPath.includes("services") || services.some((servic
     text-decoration-color: var(--green);
     text-decoration-thickness: 0.16rem;
     text-underline-offset: 0.5rem;
+  }
+
+  .theme-control {
+    position: relative;
+    display: inline-flex;
+    gap: 0.18rem;
+    min-height: 2.85rem;
+    align-items: center;
+    padding: 0.18rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-tight);
+    background: var(--surface);
+  }
+
+  .theme-option {
+    display: inline-grid;
+    width: 2.35rem;
+    height: 2.35rem;
+    place-items: center;
+    border: 0;
+    border-radius: var(--radius-tight);
+    background: transparent;
+    color: var(--navy-soft);
+    cursor: pointer;
+    transition:
+      background 180ms var(--ease-quart),
+      border-color 180ms var(--ease-quart),
+      color 180ms var(--ease-quart),
+      transform 180ms var(--ease-quart);
+  }
+
+  .theme-option:hover,
+  .theme-option[aria-pressed="true"] {
+    background: color-mix(in oklch, var(--green) 12%, var(--surface));
+    color: var(--green);
+    transform: translateY(-1px);
+  }
+
+  .theme-option[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--green) 50%, transparent);
   }
 
   .nav-dropdown {
@@ -270,6 +392,23 @@ const servicesActive = currentPath.includes("services") || services.some((servic
     border-top: 1px solid var(--border);
   }
 
+  .mobile-theme {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .mobile-theme span {
+    color: var(--navy-soft);
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
   @media (max-width: 980px) {
     .desktop-nav,
     .header-cta {
@@ -292,6 +431,23 @@ const servicesActive = currentPath.includes("services") || services.some((servic
   @media (max-width: 620px) {
     .header-strip {
       display: none;
+    }
+
+    .header-theme-control {
+      display: none;
+    }
+
+    .mobile-theme {
+      display: flex;
+    }
+
+    .mobile-theme .theme-control {
+      min-height: 2.65rem;
+    }
+
+    .mobile-theme .theme-option {
+      width: 2.15rem;
+      height: 2.15rem;
     }
   }
 </style>
