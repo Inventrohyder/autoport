@@ -7,8 +7,9 @@ import { withBase } from "@/lib/paths";
 <section class="cta-band">
   <div class="container cta-inner">
     <div>
-      <h2 class="h2">We’re available to assist now</h2>
-      <p class="lead">Share the cargo, route, and timeline. Autoports will help shape the next practical move.</p>
+      <p class="eyebrow">Request desk</p>
+      <h2 class="h2">Put the cargo details in front of the operations team.</h2>
+      <p class="lead">Share what is moving, where it needs to go, and what cannot slip. Autoports will help shape the next practical step.</p>
     </div>
     <div class="cta-actions">
       <a class="button" href={withBase("/contact")}>Start a request <ArrowRight size={18} /></a>
@@ -19,7 +20,7 @@ import { withBase } from "@/lib/paths";
 
 <style>
   .cta-band {
-    padding-block: clamp(3rem, 6vw, 5rem);
+    padding-block: clamp(3rem, 6vw, 5.5rem);
     background: var(--surface);
   }
 
@@ -27,17 +28,23 @@ import { withBase } from "@/lib/paths";
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 2rem;
-    align-items: center;
-    padding: clamp(1.4rem, 3vw, 2.2rem);
+    align-items: end;
+    padding: clamp(1.3rem, 4vw, 3rem);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background:
-      linear-gradient(110deg, color-mix(in srgb, var(--green) 12%, transparent), transparent 46%),
+      linear-gradient(115deg, color-mix(in oklch, var(--green) 16%, transparent), transparent 45%),
+      linear-gradient(90deg, color-mix(in oklch, var(--navy-strong) 5%, transparent) 1px, transparent 1px),
       var(--surface-alt);
+    background-size: auto, 36px 36px, auto;
   }
 
-  .cta-inner p {
-    max-width: 44rem;
+  .cta-inner .eyebrow {
+    margin-bottom: 0.95rem;
+  }
+
+  .cta-inner p.lead {
+    max-width: 48rem;
     margin: 1rem 0 0;
   }
 

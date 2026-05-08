@@ -9,13 +9,13 @@ import { withBase } from "@/lib/paths";
   <img class="footer-map" src={assets.footerMap} alt="" loading="lazy" />
   <div class="container footer-inner">
     <div class="footer-brand">
-      <Logo />
+      <Logo tone="dark" />
       <p>Reliable freight terminal, warehouse, and regional logistics services from Mombasa into East Africa.</p>
       <a href={`mailto:${company.email}`}><Mail size={19} /> {company.email}</a>
       <a href={company.phoneHref}><PhoneCall size={19} /> {company.phone}</a>
     </div>
     <nav class="footer-links" aria-label="Footer links">
-      <h3>Links</h3>
+      <h3>Company</h3>
       {navItems.map((item) => <a href={withBase(item.href)}>{item.label}</a>)}
     </nav>
     <nav class="footer-links" aria-label="Footer services">
@@ -33,11 +33,13 @@ import { withBase } from "@/lib/paths";
   .footer {
     position: relative;
     overflow: hidden;
-    padding-top: clamp(3.5rem, 7vw, 5.8rem);
+    padding-top: clamp(3.5rem, 7vw, 6rem);
     background:
-      radial-gradient(circle at 78% 8%, rgb(127 212 102 / 12%), transparent 24rem),
-      linear-gradient(180deg, #071024, #0b1427 62%, #071024);
-    color: #fff;
+      linear-gradient(90deg, color-mix(in oklch, var(--green) 12%, transparent) 1px, transparent 1px),
+      linear-gradient(180deg, color-mix(in oklch, var(--surface) 6%, transparent) 1px, transparent 1px),
+      var(--navy-strong);
+    background-size: 54px 54px;
+    color: var(--surface);
     isolation: isolate;
   }
 
@@ -45,20 +47,20 @@ import { withBase } from "@/lib/paths";
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgb(7 16 36 / 92%), rgb(7 16 36 / 72%));
     z-index: -1;
+    background: linear-gradient(90deg, color-mix(in oklch, var(--navy-strong) 96%, transparent), color-mix(in oklch, var(--navy-strong) 74%, transparent));
   }
 
   .footer-map {
     position: absolute;
     inset: 0;
+    z-index: -2;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.08;
+    opacity: 0.1;
     filter: grayscale(1) contrast(1.25);
     mix-blend-mode: screen;
-    z-index: -2;
   }
 
   .footer-inner {
@@ -80,21 +82,21 @@ import { withBase } from "@/lib/paths";
   }
 
   .footer-brand p {
-    max-width: 28rem;
+    max-width: 30rem;
     margin: 0;
-    color: rgb(255 255 255 / 82%);
-    line-height: 1.6;
+    color: color-mix(in oklch, var(--surface) 78%, transparent);
     font-weight: 650;
+    line-height: 1.65;
   }
 
   .footer-brand a {
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
-    color: #fff;
-    font-weight: 800;
+    color: var(--surface);
+    font-weight: 850;
     text-decoration: underline;
-    text-decoration-color: rgb(255 255 255 / 35%);
+    text-decoration-color: color-mix(in oklch, var(--surface) 35%, transparent);
     text-underline-offset: 0.25rem;
   }
 
@@ -110,12 +112,16 @@ import { withBase } from "@/lib/paths";
 
   .footer-links h3 {
     margin: 0 0 0.35rem;
-    font-size: 1.25rem;
+    color: var(--green);
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
 
   .footer-links a {
-    color: rgb(255 255 255 / 82%);
-    font-weight: 700;
+    color: color-mix(in oklch, var(--surface) 82%, transparent);
+    font-weight: 750;
   }
 
   .footer-links a:hover {
@@ -126,13 +132,13 @@ import { withBase } from "@/lib/paths";
     position: absolute;
     right: max(-3rem, calc((100vw - var(--container)) / 2 - 7rem));
     bottom: 2.3rem;
+    z-index: 1;
     width: min(26rem, 38vw);
     max-height: 20rem;
     object-fit: contain;
-    opacity: 0.5;
-    filter: drop-shadow(0 28px 48px rgb(0 0 0 / 34%));
+    opacity: 0.52;
+    filter: drop-shadow(0 28px 48px color-mix(in oklch, var(--navy-strong) 55%, transparent));
     pointer-events: none;
-    z-index: 1;
   }
 
   .footer-bottom {
@@ -140,8 +146,8 @@ import { withBase } from "@/lib/paths";
     z-index: 2;
     margin-top: 3.5rem;
     padding-block: 1.2rem;
-    border-top: 1px solid rgb(255 255 255 / 14%);
-    color: rgb(255 255 255 / 70%);
+    border-top: 1px solid color-mix(in oklch, var(--surface) 14%, transparent);
+    color: color-mix(in oklch, var(--surface) 70%, transparent);
     font-size: 0.9rem;
   }
 
@@ -167,7 +173,7 @@ import { withBase } from "@/lib/paths";
 
   @media (prefers-reduced-motion: no-preference) {
     .footer-container {
-      animation: footer-container-float 8s ease-in-out infinite;
+      animation: footer-container-float 8s var(--ease-quart) infinite;
     }
 
     @keyframes footer-container-float {

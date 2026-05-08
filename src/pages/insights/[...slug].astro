@@ -34,6 +34,9 @@ const { Content } = await render(post);
 <style>
   .article {
     padding-block: clamp(3.5rem, 8vw, 7rem);
+    background:
+      linear-gradient(135deg, color-mix(in oklch, var(--green) 10%, transparent), transparent 32rem),
+      var(--surface);
   }
 
   .article-inner {
@@ -45,6 +48,8 @@ const { Content } = await render(post);
     margin-bottom: 2rem;
     color: var(--green);
     font-weight: 900;
+    text-decoration: underline;
+    text-underline-offset: 0.28rem;
   }
 
   .article .lead {
@@ -67,5 +72,19 @@ const { Content } = await render(post);
 
   .body :global(p) {
     margin: 0 0 1.35rem;
+  }
+
+  .body :global(h2),
+  .body :global(h3) {
+    color: var(--navy-strong);
+    font-family: var(--font-display);
+    line-height: 1;
+  }
+
+  .body :global(a) {
+    color: var(--green-strong);
+    font-weight: 850;
+    text-decoration: underline;
+    text-underline-offset: 0.24rem;
   }
 </style>

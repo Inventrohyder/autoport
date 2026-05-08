@@ -2,99 +2,131 @@
 import { ArrowRight, MapPin, Ship, ShieldCheck, Warehouse } from "lucide-react";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import LeadCapture from "@/components/LeadCapture.astro";
-import { assets, company, services, supporters, timeline } from "@/data/site";
+import { assets, company, countries, services, supporters, timeline } from "@/data/site";
 import { withBase } from "@/lib/paths";
 
 const supporterLoop = [...supporters, ...supporters];
+const movementStages = [
+  ["01", "Port arrival", "Cargo enters Mombasa with documentation, vessel timing, and handling requirements already in view."],
+  ["02", "Terminal handling", "CFS, breakbulk, and yard teams shape the practical move from discharge to secure release."],
+  ["03", "Storage and control", "Warehouse and inventory programs keep cargo visible, protected, and ready for the next instruction."],
+  ["04", "Regional movement", "Road, rail, and inland coordination connect Kenya with neighboring East African markets."],
+];
 ---
 
 <BaseLayout title="CFS, Breakbulk, Warehouse, Logistics, Transport" description="Autoports Freight Terminals provides CFS, breakbulk, warehousing, project logistics, and multimodal transport services from Mombasa across East Africa.">
   <section class="home-hero">
     <div class="container hero-shell">
+      <div class="hero-kicker">
+        <span>Mombasa port-side freight terminal</span>
+        <span>Serving {countries.length} East African markets</span>
+      </div>
       <div class="hero-copy">
-        <h1 class="display">Your navigator in the logistics world</h1>
-        <p class="lead">Discover a port-adjacent logistics partner built for faster cargo turns, secure terminal handling, practical regional movement, and clear customer communication.</p>
+        <h1 class="display">Cargo needs a clear next move.</h1>
+        <p class="lead">Autoports connects CFS handling, breakbulk operations, warehousing, project logistics, and multimodal transport into one disciplined route from Mombasa outward.</p>
         <div class="hero-actions">
           <a class="button" href={withBase("/contact")}>Start a request <ArrowRight size={18} /></a>
-          <a class="button button-secondary" href={withBase("/services")}>Explore services</a>
+          <a class="button button-secondary" href={withBase("/services")}>View operations</a>
         </div>
       </div>
-      <div class="hero-proof surface-panel">
-        <div><Ship size={22} /><span>Container freight station</span></div>
-        <div><Warehouse size={22} /><span>Warehousing and inventory</span></div>
-        <div><ShieldCheck size={22} /><span>Secure cargo handling</span></div>
-        <div><MapPin size={22} /><span>East Africa pathways</span></div>
-      </div>
-      <div class="angle-frame hero-image">
-        <img src={assets.hero} alt="Container vessel and port cranes at a freight terminal" loading="eager" />
+      <div class="hero-visual">
+        <div class="angle-frame hero-image">
+          <img src={assets.hero} alt="Container vessel and cranes at a freight terminal" loading="eager" />
+        </div>
+        <div class="manifest-card" aria-label="Autoports operating summary">
+          <span>Terminal brief</span>
+          <strong>CFS, breakbulk, storage, inland movement</strong>
+          <p>{company.address}</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container journey-grid">
+  <section class="section route-section" aria-labelledby="route-title">
+    <div class="container route-heading">
       <div>
-        <p class="eyebrow">Built from Mombasa outward</p>
-        <h2 class="h2">A journey of success and recognition</h2>
+        <p class="eyebrow">Cargo movement logic</p>
+        <h2 class="h2" id="route-title">From berth to border, every handoff needs control.</h2>
       </div>
-      <div>
-        <p class="lead">From focused beginnings to broader regional logistics capability, Autoports keeps investing in practical infrastructure, skilled teams, and systems that make cargo movement more reliable.</p>
-        <a class="button button-secondary" href={withBase("/about")}>Discover more <ArrowRight size={18} /></a>
-      </div>
+      <p class="lead">The service range is not a menu of disconnected offers. It is a chain of decisions that protects time, documentation, cargo condition, and onward movement.</p>
     </div>
-    <div class="container timeline">
-      {timeline.map((item) => (
+    <div class="container route-map">
+      {movementStages.map(([number, title, body]) => (
         <article>
-          <span>{item.year}</span>
-          <div>
-            <h3>{item.title}</h3>
-            <p>{item.body}</p>
-          </div>
+          <span>{number}</span>
+          <h3>{title}</h3>
+          <p>{body}</p>
         </article>
       ))}
     </div>
   </section>
 
-  <section class="section band-navy services-band">
-    <div class="container">
-      <p class="eyebrow">Logistics services</p>
-      <h2 class="h2">Our range of logistics services</h2>
-      <div class="service-list">
-        {services.map((service) => (
-          <a class="service-row" href={withBase(`/${service.slug}`)}>
-            <span class="service-row-number">{service.number}</span>
-            <strong>{service.title}</strong>
-            <p>{service.short}</p>
-          </a>
+  <section class="section service-section band-dark">
+    <div class="container service-heading">
+      <p class="eyebrow">Operations</p>
+      <h2 class="h2">Five service lines, one freight path.</h2>
+    </div>
+    <div class="container service-ledger">
+      {services.map((service) => (
+        <a class="service-row" href={withBase(`/${service.slug}`)}>
+          <span class="service-row-number">{service.number}</span>
+          <strong>{service.title}</strong>
+          <p>{service.short}</p>
+          <img src={service.hero} alt="" loading="lazy" />
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section proof-section">
+    <div class="container proof-grid">
+      <div>
+        <p class="eyebrow">Operational record</p>
+        <h2 class="h2">Built from Mombasa outward.</h2>
+        <p class="lead">Autoports keeps investing in practical infrastructure, trained teams, and partner relationships that make freight movement more predictable.</p>
+        <a class="button button-secondary" href={withBase("/about")}>Read the company story <ArrowRight size={18} /></a>
+      </div>
+      <div class="proof-ledger">
+        {timeline.map((item) => (
+          <article>
+            <span>{item.year}</span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+          </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section supporters" id="supporters">
-    <div class="container">
-      <h2 class="h2">Trusted by industry leaders and supporters</h2>
-      <div class="supporter-marquee" aria-label="Industry supporters and partners">
-        <div class="supporter-track">
-          {supporterLoop.map((supporter, index) => (
-            <article class="supporter-card" data-size={supporter.size} aria-hidden={index >= supporters.length ? "true" : undefined}>
-              <img src={supporter.logo} alt={index < supporters.length ? supporter.alt : ""} loading="lazy" />
-            </article>
-          ))}
-        </div>
+  <section class="section partner-section" id="supporters">
+    <div class="container partner-heading">
+      <p class="eyebrow">Industry network</p>
+      <h2 class="h2">Recognized across port, authority, rail, and shipping ecosystems.</h2>
+    </div>
+    <div class="supporter-marquee" aria-label="Industry supporters and partners">
+      <div class="supporter-track">
+        {supporterLoop.map((supporter, index) => (
+          <article class="supporter-card" data-size={supporter.size} aria-hidden={index >= supporters.length ? "true" : undefined}>
+            <img src={supporter.logo} alt={index < supporters.length ? supporter.alt : ""} loading="lazy" />
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="section contact-preview">
-    <div class="container grid-2">
-      <div>
-        <p class="eyebrow">Lead capture</p>
-        <h2 class="h2">Shape the request before cargo moves</h2>
-        <p class="lead">Use the modern request flow to share a quick question, quote request, or detailed shipment intake. The submission still lands in Autoports’ current Webflow lead system.</p>
-        <div class="contact-meta">
-          <a href={company.phoneHref}>{company.phone}</a>
-          <a href={`mailto:${company.email}`}>{company.email}</a>
+  <section class="section request-section">
+    <div class="container request-grid">
+      <div class="request-copy">
+        <p class="eyebrow">Request desk</p>
+        <h2 class="h2">Describe the cargo before the clock starts working against it.</h2>
+        <p class="lead">Share the service, cargo type, origin, destination, and timing. The same request flow supports quick questions, quotes, and more detailed shipment intake.</p>
+        <div class="request-points" aria-label="Request flow highlights">
+          <span><Ship size={18} /> Service and cargo type</span>
+          <span><Warehouse size={18} /> Storage or handling needs</span>
+          <span><MapPin size={18} /> Origin and destination</span>
+          <span><ShieldCheck size={18} /> Special handling notes</span>
         </div>
       </div>
       <LeadCapture defaultMode="quote" />
@@ -104,23 +136,45 @@ const supporterLoop = [...supporters, ...supporters];
 
 <style>
   .home-hero {
-    padding-block: clamp(3rem, 7vw, 6.5rem) clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(2.25rem, 5vw, 5rem) clamp(3rem, 6vw, 6rem);
   }
 
   .hero-shell {
     display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(20rem, 0.65fr);
-    gap: clamp(1.4rem, 4vw, 3rem);
+    grid-template-columns: minmax(0, 0.92fr) minmax(22rem, 0.78fr);
+    gap: clamp(1.5rem, 5vw, 4rem);
     align-items: end;
+  }
+
+  .hero-kicker {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .hero-kicker span {
+    display: inline-flex;
+    min-height: 2.25rem;
+    align-items: center;
+    padding: 0.48rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-tight);
+    background: color-mix(in oklch, var(--surface) 76%, transparent);
+    color: var(--navy-soft);
+    font-size: 0.78rem;
+    font-weight: 850;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   .hero-copy {
     display: grid;
     gap: 1.45rem;
+    padding-bottom: clamp(0rem, 4vw, 2rem);
   }
 
   .hero-copy .lead {
-    max-width: 43rem;
     margin: 0;
   }
 
@@ -130,123 +184,241 @@ const supporterLoop = [...supporters, ...supporters];
     gap: 0.8rem;
   }
 
-  .hero-proof {
-    display: grid;
-    gap: 0.8rem;
-  }
-
-  .hero-proof div {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    color: var(--navy-strong);
-    font-weight: 800;
-  }
-
-  .hero-proof svg {
-    color: var(--green);
+  .hero-visual {
+    position: relative;
   }
 
   .hero-image {
-    grid-column: 1 / -1;
-    min-height: clamp(18rem, 39vw, 36rem);
+    min-height: clamp(25rem, 48vw, 43rem);
+    box-shadow: var(--shadow);
   }
 
-  .journey-grid {
+  .manifest-card {
+    position: absolute;
+    right: clamp(0.9rem, 3vw, 1.4rem);
+    bottom: clamp(0.9rem, 3vw, 1.4rem);
+    display: grid;
+    gap: 0.35rem;
+    width: min(21rem, calc(100% - 1.8rem));
+    padding: 1rem;
+    border: 1px solid color-mix(in oklch, var(--surface) 40%, transparent);
+    border-radius: var(--radius-tight);
+    background: color-mix(in oklch, var(--navy-strong) 92%, transparent);
+    color: var(--surface);
+  }
+
+  .manifest-card span {
+    color: var(--green);
+    font-size: 0.74rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .manifest-card strong {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    line-height: 1;
+  }
+
+  .manifest-card p {
+    margin: 0;
+    color: color-mix(in oklch, var(--surface) 74%, transparent);
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+
+  .route-section {
+    background: var(--surface);
+  }
+
+  .route-heading,
+  .proof-grid,
+  .request-grid {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
-    gap: clamp(2rem, 6vw, 6rem);
+    gap: clamp(2rem, 5vw, 5rem);
     align-items: start;
   }
 
-  .journey-grid p.lead {
-    margin: 0 0 1.5rem;
+  .route-heading .lead,
+  .proof-grid .lead,
+  .request-copy .lead {
+    margin: 0;
   }
 
-  .timeline {
+  .route-map {
+    position: relative;
     display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
-    margin-top: clamp(2rem, 5vw, 4.5rem);
+    margin-top: clamp(2rem, 5vw, 4rem);
+    border-block: 1px solid var(--border);
   }
 
-  .timeline article {
+  .route-map::before {
+    content: "";
+    position: absolute;
+    top: 2.4rem;
+    right: 10%;
+    left: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--green), var(--accent));
+  }
+
+  .route-map article {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(6rem, 0.25fr) minmax(0, 1fr);
-    gap: clamp(1rem, 4vw, 3rem);
-    padding-block: 1.5rem;
-    border-top: 1px solid var(--border);
+    align-content: start;
+    gap: 0.75rem;
+    min-height: 18rem;
+    padding: clamp(1rem, 2.2vw, 1.4rem);
+    border-inline-end: 1px solid var(--border);
   }
 
-  .timeline span {
-    color: var(--green);
-    font-size: clamp(2rem, 5vw, 4rem);
-    line-height: 1;
+  .route-map article:last-child {
+    border-inline-end: 0;
+  }
+
+  .route-map span {
+    display: inline-grid;
+    position: relative;
+    z-index: 1;
+    width: 3.3rem;
+    height: 3.3rem;
+    place-items: center;
+    border: 1px solid var(--green);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--navy-strong);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
     font-weight: 900;
   }
 
-  .timeline h3 {
-    margin: 0 0 0.45rem;
+  .route-map h3 {
+    margin: clamp(1.6rem, 5vw, 4.2rem) 0 0;
     color: var(--navy-strong);
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    line-height: 1.08;
   }
 
-  .timeline p {
+  .route-map p {
     margin: 0;
     color: var(--navy-soft);
     line-height: 1.6;
   }
 
-  .services-band .eyebrow {
-    color: var(--green);
+  .service-heading {
+    max-width: 58rem;
   }
 
-  .services-band .h2 {
-    margin-bottom: 1.2rem;
-    text-align: center;
-  }
-
-  .service-list {
-    display: grid;
+  .service-ledger {
+    margin-top: clamp(2rem, 5vw, 4rem);
   }
 
   .service-row {
-    color: #fff;
+    grid-template-columns: 4.5rem minmax(12rem, 0.7fr) minmax(16rem, 1fr) minmax(10rem, 0.38fr);
+    color: var(--surface);
   }
 
   .service-row strong {
-    color: #fff;
-    font-size: clamp(2rem, 5vw, 4.4rem);
-    line-height: 1;
+    color: var(--surface);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.8vw, 4.7rem);
     font-weight: 900;
+    line-height: 0.92;
   }
 
   .service-row p {
     margin: 0;
-    color: rgb(255 255 255 / 84%);
-    line-height: 1.55;
+    color: color-mix(in oklch, var(--surface) 78%, transparent);
     font-weight: 650;
+    line-height: 1.55;
+  }
+
+  .service-row img {
+    width: 100%;
+    height: clamp(5rem, 9vw, 7rem);
+    border: 1px solid color-mix(in oklch, var(--surface) 18%, transparent);
+    border-radius: var(--radius-tight);
+    object-fit: cover;
+    filter: saturate(0.82) contrast(1.06);
+    transition: filter 180ms var(--ease-quart), transform 180ms var(--ease-quart);
   }
 
   .service-row:hover strong {
     color: var(--green);
   }
 
-  .supporters {
+  .service-row:hover img {
+    filter: saturate(1) contrast(1.02);
+    transform: translateY(-2px);
+  }
+
+  .proof-section {
+    background:
+      linear-gradient(135deg, color-mix(in oklch, var(--accent) 13%, transparent), transparent 34rem),
+      var(--background);
+  }
+
+  .proof-grid .button {
+    margin-top: 1.4rem;
+  }
+
+  .proof-ledger {
+    display: grid;
+    border-top: 1px solid var(--border);
+  }
+
+  .proof-ledger article {
+    display: grid;
+    grid-template-columns: minmax(5rem, 0.22fr) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2rem);
+    padding-block: 1.45rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .proof-ledger span {
+    color: var(--green);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.8rem);
+    font-weight: 900;
+    line-height: 0.92;
+  }
+
+  .proof-ledger h3 {
+    margin: 0 0 0.4rem;
+    color: var(--navy-strong);
+  }
+
+  .proof-ledger p {
+    margin: 0;
+    color: var(--navy-soft);
+    line-height: 1.6;
+  }
+
+  .partner-section {
     overflow: hidden;
-    text-align: center;
+    background: var(--surface);
+  }
+
+  .partner-heading {
+    max-width: 70rem;
   }
 
   .supporter-marquee {
-    margin-top: 2rem;
+    margin-top: 2.4rem;
     overflow: hidden;
     padding-block: 0.35rem;
-    mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+    mask-image: linear-gradient(90deg, transparent, oklch(0% 0 0) 3%, oklch(0% 0 0) 97%, transparent);
   }
 
   .supporter-track {
     display: flex;
     width: max-content;
-    gap: 0.9rem;
-    animation: supporter-marquee 34s linear infinite;
+    gap: 0.8rem;
+    animation: supporter-marquee 36s linear infinite;
   }
 
   .supporter-marquee:hover .supporter-track {
@@ -255,14 +427,13 @@ const supporterLoop = [...supporters, ...supporters];
 
   .supporter-card {
     display: grid;
-    place-items: center;
     width: 12.25rem;
     height: 7.2rem;
+    place-items: center;
     padding: 0.85rem 1.15rem;
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: #fff;
-    box-shadow: 0 12px 36px rgb(17 25 54 / 8%);
+    border-radius: var(--radius-tight);
+    background: var(--surface);
     overflow: hidden;
   }
 
@@ -311,55 +482,99 @@ const supporterLoop = [...supporters, ...supporters];
     --logo-scale: 1.18;
   }
 
-  .dark .supporter-card {
-    border-color: color-mix(in srgb, var(--green) 18%, #24314e);
-    box-shadow: 0 18px 46px rgb(0 0 0 / 22%);
-  }
-
   @keyframes supporter-marquee {
     to {
-      transform: translateX(calc(-50% - 0.45rem));
+      transform: translateX(calc(-50% - 0.4rem));
     }
   }
 
-  .contact-meta {
+  .request-section {
+    background:
+      linear-gradient(90deg, color-mix(in oklch, var(--surface) 78%, transparent), transparent 64%),
+      var(--surface-alt);
+  }
+
+  .request-copy {
     display: grid;
-    gap: 0.7rem;
-    margin-top: 1.5rem;
+    align-content: start;
+    gap: 1.2rem;
   }
 
-  .contact-meta a {
+  .request-points {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .request-points span {
+    display: inline-flex;
+    gap: 0.55rem;
+    align-items: center;
+    padding: 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-tight);
+    background: color-mix(in oklch, var(--surface) 76%, transparent);
     color: var(--navy-strong);
-    font-size: clamp(1.3rem, 2vw, 1.8rem);
-    font-weight: 900;
-    text-decoration: underline;
-    text-decoration-color: var(--green);
-    text-underline-offset: 0.3rem;
+    font-size: 0.9rem;
+    font-weight: 850;
   }
 
-  @media (max-width: 900px) {
+  .request-points svg {
+    color: var(--green);
+  }
+
+  @media (max-width: 980px) {
     .hero-shell,
-    .journey-grid {
+    .route-heading,
+    .proof-grid,
+    .request-grid {
       grid-template-columns: 1fr;
     }
 
-    .supporter-card,
-    .supporter-card[data-size="seal"],
-    .supporter-card[data-size="seal-large"] {
-      width: 11.5rem;
+    .route-map {
+      grid-template-columns: 1fr 1fr;
     }
 
-    .supporter-card[data-size="wide"] {
-      width: 13.8rem;
+    .route-map article:nth-child(2n) {
+      border-inline-end: 0;
     }
 
-    .supporter-card[data-size="xwide"] {
-      width: 16.4rem;
+    .service-row {
+      grid-template-columns: 4rem minmax(0, 1fr);
+    }
+
+    .service-row p,
+    .service-row img {
+      grid-column: 2;
     }
   }
 
-  @media (max-width: 560px) {
-    .timeline article {
+  @media (max-width: 620px) {
+    .route-map,
+    .request-points {
+      grid-template-columns: 1fr;
+    }
+
+    .route-map::before {
+      top: 1rem;
+      bottom: 1rem;
+      left: 2.62rem;
+      width: 2px;
+      height: auto;
+    }
+
+    .route-map article,
+    .route-map article:nth-child(2n) {
+      min-height: auto;
+      border-inline-end: 0;
+    }
+
+    .route-map h3 {
+      margin-top: 0.65rem;
+    }
+
+    .proof-ledger article {
       grid-template-columns: 1fr;
     }
 
@@ -383,24 +598,26 @@ const supporterLoop = [...supporters, ...supporters];
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .hero-copy {
-      animation: rise-in 640ms ease both;
+    .hero-copy,
+    .hero-visual,
+    .route-map article {
+      animation: rise-in 700ms var(--ease-out) both;
     }
 
-    .hero-proof {
-      animation: rise-in 640ms ease 120ms both;
+    .hero-visual {
+      animation-delay: 90ms;
     }
 
-    .hero-image {
-      animation: image-reveal 760ms ease 180ms both;
+    .route-map article:nth-child(2) {
+      animation-delay: 70ms;
     }
 
-    .service-row {
-      transition: transform 180ms ease, color 180ms ease;
+    .route-map article:nth-child(3) {
+      animation-delay: 140ms;
     }
 
-    .service-row:hover {
-      transform: translateX(0.4rem);
+    .route-map article:nth-child(4) {
+      animation-delay: 210ms;
     }
 
     @keyframes rise-in {
@@ -411,20 +628,6 @@ const supporterLoop = [...supporters, ...supporters];
 
       to {
         opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes image-reveal {
-      from {
-        opacity: 0;
-        clip-path: inset(0 12% 0 0);
-        transform: translateY(1rem);
-      }
-
-      to {
-        opacity: 1;
-        clip-path: inset(0 0 0 0);
         transform: translateY(0);
       }
     }

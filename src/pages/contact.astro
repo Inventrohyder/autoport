@@ -7,18 +7,24 @@ import { assets, company } from "@/data/site";
 ---
 
 <BaseLayout title="Contact" description="Contact Autoports Freight Terminals for CFS, breakbulk, warehousing, project logistics, multimodal transport, and cargo handling requests.">
-  <PageHero title="We’re available. Get in touch now" description="Share a question, quote request, or detailed shipment intake. The Autoports team will respond with the right operational path." image={assets.hero} />
+  <PageHero
+    title="Start with the cargo, route, and timing."
+    description="Share a question, quote request, or detailed shipment intake. The Autoports team will respond with the right operational path."
+    image={assets.hero}
+    imageAlt="Freight terminal operations at Mombasa port"
+    eyebrow="Contact Autoports"
+  />
 
-  <section class="section">
+  <section class="section contact-section">
     <div class="container contact-grid">
-      <div>
-        <p class="eyebrow">Modern request flow</p>
-        <h2 class="h2">Reach out. We’re here to listen.</h2>
+      <div class="contact-copy">
+        <p class="eyebrow">Request channels</p>
+        <h2 class="h2">Reach the team without losing operational context.</h2>
         <div class="contact-cards">
-          <article><Mail size={22} /><h3>Send your queries</h3><a href={`mailto:${company.email}`}>{company.email}</a></article>
-          <article><MapPin size={22} /><h3>Visit us at our office</h3><p>{company.address}</p></article>
-          <article><PhoneCall size={22} /><h3>Talk to us directly</h3><a href={company.phoneHref}>{company.phone}</a></article>
-          <article><Clock size={22} /><h3>Office hours</h3><p>Monday to Friday: 8 am to 6 pm<br />Saturday: 8 am to 1 pm<br />Sunday: Closed</p></article>
+          <article><Mail size={22} /><h3>Email</h3><a href={`mailto:${company.email}`}>{company.email}</a></article>
+          <article><PhoneCall size={22} /><h3>Phone</h3><a href={company.phoneHref}>{company.phone}</a></article>
+          <article><MapPin size={22} /><h3>Office</h3><p>{company.address}</p></article>
+          <article><Clock size={22} /><h3>Hours</h3><p>Monday to Friday: 8 am to 6 pm<br />Saturday: 8 am to 1 pm<br />Sunday: Closed</p></article>
           <article><ExternalLink size={22} /><h3>Instagram</h3><a href={company.instagram}>@autoportske</a></article>
           <article><ExternalLink size={22} /><h3>LinkedIn</h3><a href={company.linkedin}>Autoports Freight Terminals</a></article>
         </div>
@@ -29,36 +35,38 @@ import { assets, company } from "@/data/site";
 </BaseLayout>
 
 <style>
+  .contact-section {
+    background:
+      linear-gradient(135deg, color-mix(in oklch, var(--accent) 12%, transparent), transparent 34rem),
+      var(--surface);
+  }
+
   .contact-grid {
     display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(26rem, 1fr);
+    grid-template-columns: minmax(0, 0.82fr) minmax(26rem, 1fr);
     gap: clamp(2rem, 5vw, 4rem);
     align-items: start;
   }
 
+  .contact-copy {
+    display: grid;
+    gap: 1.2rem;
+  }
+
   .contact-cards {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.9rem;
-    margin-top: 2rem;
+    gap: 0;
+    margin-top: 0.8rem;
+    border-top: 1px solid var(--border);
   }
 
   .contact-cards article {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 0.45rem 0.8rem;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.35rem 0.9rem;
     align-items: start;
-    padding: 1rem 1.05rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-  }
-
-  .contact-cards article:hover {
-    border-color: color-mix(in srgb, var(--green) 44%, var(--border));
-    box-shadow: 0 16px 34px rgb(17 25 54 / 9%);
-    transform: translateY(-2px);
+    padding-block: 1.05rem;
+    border-bottom: 1px solid var(--border);
   }
 
   .contact-cards svg {
@@ -80,8 +88,8 @@ import { assets, company } from "@/data/site";
   .contact-cards a {
     min-width: 0;
     color: var(--navy-soft);
-    line-height: 1.5;
     font-weight: 700;
+    line-height: 1.5;
     overflow-wrap: anywhere;
   }
 
@@ -98,10 +106,6 @@ import { assets, company } from "@/data/site";
   }
 
   @media (max-width: 620px) {
-    .contact-cards {
-      grid-template-columns: 1fr;
-    }
-
     .contact-cards article {
       grid-template-columns: 1fr;
     }

@@ -9,8 +9,14 @@ const posts = (await getCollection("insights")).sort((a, b) => b.data.publishDat
 ---
 
 <BaseLayout title="Insights" description="Autoports Freight Terminals insights on CFS, breakbulk, warehousing, and regional logistics planning.">
-  <PageHero title="Operational insights for freight decisions" description="Practical notes for cargo owners, freight teams, and regional operators planning movement through Mombasa and across East Africa." image={assets.projectHero} />
-  <section class="section">
+  <PageHero
+    title="Operational notes for freight decisions."
+    description="Practical notes for cargo owners, freight teams, and regional operators planning movement through Mombasa and across East Africa."
+    image={assets.projectHero}
+    imageAlt="Project logistics cargo movement coordinated through a freight terminal"
+    eyebrow="Insights"
+  />
+  <section class="section insight-section">
     <div class="container insight-grid">
       {posts.map((post) => (
         <a class="insight-card" href={withBase(`/insights/${post.id}`)}>
@@ -27,17 +33,17 @@ const posts = (await getCollection("insights")).sort((a, b) => b.data.publishDat
 <style>
   .insight-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
+    gap: 0;
+    border-top: 1px solid var(--border);
   }
 
   .insight-card {
     display: grid;
-    gap: 0.9rem;
-    padding: 1.3rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
+    grid-template-columns: minmax(10rem, 0.28fr) minmax(0, 1fr) minmax(8rem, 0.18fr);
+    gap: clamp(1rem, 3vw, 2rem);
+    align-items: start;
+    padding-block: 1.4rem;
+    border-bottom: 1px solid var(--border);
   }
 
   .insight-card span {
@@ -55,8 +61,9 @@ const posts = (await getCollection("insights")).sort((a, b) => b.data.publishDat
 
   .insight-card h2 {
     color: var(--navy-strong);
+    font-family: var(--font-display);
     font-size: clamp(1.3rem, 2vw, 1.85rem);
-    line-height: 1.15;
+    line-height: 1.02;
   }
 
   .insight-card p,
@@ -71,7 +78,7 @@ const posts = (await getCollection("insights")).sort((a, b) => b.data.publishDat
   }
 
   @media (max-width: 900px) {
-    .insight-grid {
+    .insight-card {
       grid-template-columns: 1fr;
     }
   }

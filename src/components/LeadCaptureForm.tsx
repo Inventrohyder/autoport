@@ -123,11 +123,12 @@ function Field({
   error?: string;
   children: React.ReactNode;
 }) {
+  const errorId = `${id}-error`;
   return (
     <label className="field" htmlFor={id} data-invalid={error ? "true" : undefined}>
       <span>{label}</span>
       {children}
-      {error ? <small>{error}</small> : null}
+      {error ? <small id={errorId}>{error}</small> : null}
     </label>
   );
 }
@@ -155,6 +156,7 @@ function TextInput({
       value={value}
       placeholder={placeholder}
       aria-invalid={error ? "true" : "false"}
+      aria-describedby={error ? `${id}-error` : undefined}
       onChange={(event) => onChange(id, event.target.value)}
     />
   );
@@ -179,6 +181,7 @@ function SelectField({
       name={id}
       value={value || ""}
       aria-invalid={error ? "true" : "false"}
+      aria-describedby={error ? `${id}-error` : undefined}
       onChange={(event) => onChange(id, event.target.value)}
     >
       <option value="">Select an option</option>
@@ -312,15 +315,14 @@ export default function LeadCaptureForm({ defaultMode = "quote" }: { defaultMode
   return (
     <div className="lead-shell" id="lead-form" data-testid="lead-form">
       <Toaster richColors position="top-right" />
-      <div className="lead-tabs" role="tablist" aria-label="Lead form type">
+      <div className="lead-tabs" role="group" aria-label="Lead form type">
         {modes.map((mode) => {
           const Icon = mode.icon;
           return (
             <button
               key={mode.id}
               type="button"
-              role="tab"
-              aria-selected={form.mode === mode.id}
+              aria-pressed={form.mode === mode.id}
               data-testid={`lead-mode-${mode.id}`}
               className={form.mode === mode.id ? "active" : ""}
               onClick={() => setMode(mode.id)}
@@ -401,6 +403,7 @@ export default function LeadCaptureForm({ defaultMode = "quote" }: { defaultMode
             name="message"
             value={form.message}
             aria-invalid={errors.message ? "true" : "false"}
+            aria-describedby={errors.message ? "message-error" : undefined}
             rows={5}
             onChange={(event) => update("message", event.target.value)}
           />
@@ -410,6 +413,7 @@ export default function LeadCaptureForm({ defaultMode = "quote" }: { defaultMode
           <input
             type="checkbox"
             checked={form.consent === true}
+            aria-describedby={errors.consent ? "consent-error" : undefined}
             onChange={(event) => {
               setForm((current) => ({ ...current, consent: event.target.checked }));
               setErrors((current) => ({ ...current, consent: undefined }));
@@ -417,7 +421,7 @@ export default function LeadCaptureForm({ defaultMode = "quote" }: { defaultMode
           />
           <span>Autoports can contact me about this request using the details provided.</span>
         </label>
-        {errors.consent ? <small className="consent-error">{errors.consent}</small> : null}
+        {errors.consent ? <small className="consent-error" id="consent-error">{errors.consent}</small> : null}
 
         <div className="captcha-row">
           <div ref={turnstileRef} />

@@ -8,37 +8,48 @@ import { withBase } from "@/lib/paths";
 ---
 
 <BaseLayout title="Services" description="Explore Autoports Freight Terminals services including CFS, breakbulk, project logistics, warehousing, and multimodal transport.">
-  <PageHero title="Top-quality services designed for success" description="Autoports aligns terminal services, cargo handling, storage, and regional transport support around the practical requirements of each shipment." image={assets.hero} />
+  <PageHero
+    title="Services built around real cargo movement."
+    description="Autoports aligns terminal services, cargo handling, storage, and regional transport support around the practical requirements of each shipment."
+    image={assets.hero}
+    imageAlt="Freight containers and port cranes at a working terminal"
+    eyebrow="Operations"
+  />
 
-  <section class="section">
-    <div class="container">
-      <p class="eyebrow">Explore services</p>
-      <h2 class="h2">Reliable logistics for complex cargo movement</h2>
-      <div class="service-cards">
-        {services.map((service) => (
-          <a class="service-card" href={withBase(`/${service.slug}`)}>
-            <div class="angle-frame"><img src={service.hero} alt="" loading="lazy" /></div>
-            <span>{service.number}</span>
+  <section class="section service-index">
+    <div class="container index-heading">
+      <div>
+        <p class="eyebrow">Service lines</p>
+        <h2 class="h2">Choose the part of the freight path that needs control.</h2>
+      </div>
+      <p class="lead">Each service page is written for an operational question: what is moving, what can delay it, and what Autoports can control.</p>
+    </div>
+    <div class="container service-stack">
+      {services.map((service) => (
+        <a class="service-card" href={withBase(`/${service.slug}`)}>
+          <div class="service-image angle-frame"><img src={service.hero} alt="" loading="lazy" /></div>
+          <span>{service.number}</span>
+          <div>
             <h3>{service.title}</h3>
             <p>{service.short}</p>
-            <strong>View service <ArrowRight size={17} /></strong>
-          </a>
-        ))}
-      </div>
+          </div>
+          <strong>View service <ArrowRight size={17} /></strong>
+        </a>
+      ))}
     </div>
   </section>
 
-  <section class="section band-navy feature-band">
-    <div class="container grid-2">
+  <section class="section band-dark feature-band">
+    <div class="container feature-grid">
       <div>
-        <p class="eyebrow">Highlighted features</p>
-        <h2 class="h2">Designed for speed, accountability, and regional reach</h2>
+        <p class="eyebrow">Operating pattern</p>
+        <h2 class="h2">Speed is useful only when the handoffs stay accountable.</h2>
       </div>
       <ul>
         <li>Secure handling and storage for cargo in motion.</li>
-        <li>Port-adjacent workflows that reduce avoidable delays.</li>
-        <li>Operational coordination across terminal, warehouse, and transport partners.</li>
-        <li>Modern lead capture to qualify requests before cargo moves.</li>
+        <li>Port-adjacent workflows that reduce avoidable delay.</li>
+        <li>Coordination across terminal, warehouse, and transport partners.</li>
+        <li>Structured request intake before cargo moves.</li>
       </ul>
     </div>
   </section>
@@ -47,31 +58,49 @@ import { withBase } from "@/lib/paths";
 </BaseLayout>
 
 <style>
-  .service-cards {
+  .service-index {
+    background: var(--surface);
+  }
+
+  .index-heading,
+  .feature-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-    margin-top: 2rem;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .index-heading .lead {
+    margin: 0;
+  }
+
+  .service-stack {
+    display: grid;
+    gap: 0;
+    margin-top: clamp(2rem, 5vw, 4rem);
+    border-top: 1px solid var(--border);
   }
 
   .service-card {
     display: grid;
-    gap: 0.85rem;
-    padding: 0.8rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
+    grid-template-columns: minmax(8rem, 0.32fr) 4rem minmax(0, 1fr) auto;
+    gap: clamp(1rem, 3vw, 2rem);
+    align-items: center;
+    padding-block: 1.2rem;
+    border-bottom: 1px solid var(--border);
   }
 
-  .service-card .angle-frame {
-    min-height: 13rem;
+  .service-image {
+    min-height: 8rem;
     box-shadow: none;
   }
 
-  .service-card span {
+  .service-card > span {
     color: var(--green);
-    font-size: 2rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
     font-weight: 900;
+    line-height: 0.9;
   }
 
   .service-card h3,
@@ -81,10 +110,13 @@ import { withBase } from "@/lib/paths";
 
   .service-card h3 {
     color: var(--navy-strong);
-    font-size: 1.45rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3vw, 3rem);
+    line-height: 0.96;
   }
 
   .service-card p {
+    margin-top: 0.55rem;
     color: var(--navy-soft);
     line-height: 1.55;
   }
@@ -93,34 +125,56 @@ import { withBase } from "@/lib/paths";
     display: inline-flex;
     gap: 0.4rem;
     align-items: center;
+    color: var(--navy-strong);
+    white-space: nowrap;
+  }
+
+  .service-card:hover strong,
+  .service-card:hover h3 {
     color: var(--green);
   }
 
   .feature-band ul {
     display: grid;
-    gap: 1rem;
+    gap: 0;
     margin: 0;
     padding: 0;
+    border-top: 1px solid color-mix(in oklch, var(--surface) 18%, transparent);
     list-style: none;
   }
 
   .feature-band li {
-    padding: 1rem;
-    border-radius: var(--radius);
-    background: rgb(255 255 255 / 8%);
+    padding-block: 1.1rem;
+    border-bottom: 1px solid color-mix(in oklch, var(--surface) 18%, transparent);
+    color: color-mix(in oklch, var(--surface) 82%, transparent);
     font-weight: 750;
     line-height: 1.55;
   }
 
   @media (max-width: 980px) {
-    .service-cards {
-      grid-template-columns: 1fr 1fr;
+    .index-heading,
+    .feature-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .service-card {
+      grid-template-columns: 4rem minmax(0, 1fr);
+    }
+
+    .service-image,
+    .service-card strong {
+      grid-column: 2;
     }
   }
 
   @media (max-width: 640px) {
-    .service-cards {
+    .service-card {
       grid-template-columns: 1fr;
+    }
+
+    .service-image,
+    .service-card strong {
+      grid-column: auto;
     }
   }
 </style>

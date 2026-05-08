@@ -7,44 +7,57 @@ import { assets, countries } from "@/data/site";
 ---
 
 <BaseLayout title="About" description="Explore Autoports Freight Terminals, its logistics mission, regional reach, and commitment to CFS, warehousing, breakbulk, and transport excellence.">
-  <PageHero title="Explore the roots and goals of our company" description="Autoports Freight Terminals connects port capability, warehousing infrastructure, and East Africa route knowledge into a practical logistics partner for modern cargo owners." image={assets.aboutHero} />
+  <PageHero
+    title="Freight discipline built at the port edge."
+    description="Autoports Freight Terminals connects port capability, warehousing infrastructure, and East Africa route knowledge into a practical logistics partner for modern cargo owners."
+    image={assets.aboutHero}
+    imageAlt="Autoports freight terminal yard and port logistics infrastructure"
+    eyebrow="About Autoports"
+  />
 
-  <section class="milestones band-navy section-tight">
+  <section class="milestones band-dark section-tight">
     <div class="container milestone-grid">
-      <h2 class="h2">Our milestone</h2>
-      <div><strong>12<span>+</span></strong><p>Years of experience</p></div>
-      <div><strong>2K<span>+</span></strong><p>Happy clients</p></div>
-      <div><strong>300<span>+</span></strong><p>Staff force</p></div>
+      <div>
+        <p class="eyebrow">Operating base</p>
+        <h2 class="h2">From focused CFS work to regional cargo movement.</h2>
+      </div>
+      <article><strong>12<span>+</span></strong><p>Years of experience</p></article>
+      <article><strong>2K<span>+</span></strong><p>Clients served</p></article>
+      <article><strong>300<span>+</span></strong><p>Staff force</p></article>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container grid-2">
-      <div>
+  <section class="section mission-section">
+    <div class="container mission-grid">
+      <div class="mission-copy">
         <p class="eyebrow">Vision and mission</p>
-        <h2 class="h2">Building excellence and innovation</h2>
+        <h2 class="h2">Reliable freight is designed before cargo moves.</h2>
         <p class="lead">The business is shaped by a straightforward goal: make freight movement more dependable by combining people, systems, facilities, and regional relationships.</p>
         <div class="values">
           <article>
-            <h3>Our vision</h3>
+            <span>Vision</span>
+            <h3>Preferred CFS partner in East Africa.</h3>
             <p>To be the most preferred and trusted CFS of choice in East Africa.</p>
           </article>
           <article>
-            <h3>Our mission</h3>
-            <p>To deliver efficient logistics services through accountable handling, practical technology, and customer-focused operations.</p>
+            <span>Mission</span>
+            <h3>Efficient logistics with accountable handling.</h3>
+            <p>To deliver efficient logistics services through practical technology, customer-focused operations, and disciplined execution.</p>
           </article>
         </div>
       </div>
       <div class="angle-frame about-image">
-        <img src={assets.crane} alt="Crane lifting cargo containers" loading="lazy" />
+        <img src={assets.crane} alt="Crane lifting cargo containers at a freight terminal" loading="lazy" />
       </div>
     </div>
   </section>
 
   <section class="section pathways">
-    <div class="container">
-      <p class="eyebrow">Regional pathways</p>
-      <h2 class="h2">Your pathway to exceptional global transport</h2>
+    <div class="container pathways-inner">
+      <div>
+        <p class="eyebrow">Regional pathways</p>
+        <h2 class="h2">East African markets stay close to the operating plan.</h2>
+      </div>
       <div class="country-grid">
         {countries.map((country) => (
           <span><CheckCircle2 size={18} /> {country}</span>
@@ -59,16 +72,28 @@ import { assets, countries } from "@/data/site";
 <style>
   .milestone-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) repeat(3, minmax(9rem, 0.5fr));
-    gap: 1.5rem;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) repeat(3, minmax(9rem, 0.46fr));
+    gap: 1.2rem;
+    align-items: end;
+  }
+
+  .milestone-grid article {
+    display: grid;
+    gap: 0.45rem;
+    min-height: 10rem;
+    align-content: end;
+    padding: 1rem;
+    border: 1px solid color-mix(in oklch, var(--surface) 16%, transparent);
+    border-radius: var(--radius-tight);
+    background: color-mix(in oklch, var(--surface) 7%, transparent);
   }
 
   .milestone-grid strong {
-    color: #fff;
+    color: var(--surface);
+    font-family: var(--font-display);
     font-size: clamp(2.7rem, 5vw, 4.6rem);
-    line-height: 1;
     font-weight: 900;
+    line-height: 0.9;
   }
 
   .milestone-grid strong span {
@@ -76,64 +101,97 @@ import { assets, countries } from "@/data/site";
   }
 
   .milestone-grid p {
-    margin: 0.3rem 0 0;
-    color: rgb(255 255 255 / 78%);
+    margin: 0;
+    color: color-mix(in oklch, var(--surface) 78%, transparent);
     font-weight: 800;
+  }
+
+  .mission-section {
+    background: var(--surface);
+  }
+
+  .mission-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(22rem, 0.8fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  .mission-copy {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .mission-copy .lead {
+    margin: 0;
   }
 
   .values {
     display: grid;
-    gap: 1rem;
-    margin-top: 2rem;
+    gap: 0;
+    margin-top: 0.7rem;
+    border-top: 1px solid var(--border);
   }
 
   .values article {
-    padding: 1.2rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
+    display: grid;
+    gap: 0.45rem;
+    padding-block: 1.2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .values span {
+    color: var(--green);
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .values h3,
+  .values p {
+    margin: 0;
   }
 
   .values h3 {
-    margin: 0 0 0.6rem;
     color: var(--navy-strong);
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
   }
 
   .values p {
-    margin: 0;
     color: var(--navy-soft);
-    line-height: 1.55;
+    line-height: 1.58;
   }
 
   .about-image {
-    min-height: 34rem;
+    min-height: clamp(28rem, 46vw, 38rem);
   }
 
   .pathways {
-    text-align: center;
+    background: var(--background);
   }
 
-  .pathways .h2 {
-    max-width: 58rem;
-    margin-inline: auto;
+  .pathways-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
   }
 
   .country-grid {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.8rem;
-    margin-top: 2rem;
   }
 
   .country-grid span {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    min-height: 4.6rem;
+    gap: 0.55rem;
+    min-height: 4.35rem;
     padding: 1rem;
     border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border-radius: var(--radius-tight);
     background: var(--surface);
     color: var(--navy-strong);
     font-weight: 850;
@@ -145,13 +203,17 @@ import { assets, countries } from "@/data/site";
 
   @media (max-width: 960px) {
     .milestone-grid,
+    .mission-grid,
+    .pathways-inner {
+      grid-template-columns: 1fr;
+    }
+
     .country-grid {
       grid-template-columns: 1fr 1fr;
     }
   }
 
   @media (max-width: 560px) {
-    .milestone-grid,
     .country-grid {
       grid-template-columns: 1fr;
     }

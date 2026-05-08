@@ -3,13 +3,17 @@ import { assets, company } from "@/data/site";
 import { withBase } from "@/lib/paths";
 
 const darkLogo = withBase("/assets/autoports-logo-dark.svg");
+const { tone = "light" } = Astro.props as { tone?: "light" | "dark" };
 ---
 
 <a class="logo" href={withBase("/")} aria-label={`${company.name} home`}>
-  <img class="logo-light" src={assets.logo} alt="Autoports Freight Terminals" />
-  <span class="logo-dark" aria-hidden="true">
+  {tone === "light" ? (
+    <img class="logo-light" src={assets.logo} alt="Autoports Freight Terminals" />
+  ) : (
+    <span class="logo-dark" aria-hidden="true">
     <img src={darkLogo} alt="" />
-  </span>
+    </span>
+  )}
 </a>
 
 <style>
@@ -32,11 +36,12 @@ const darkLogo = withBase("/assets/autoports-logo-dark.svg");
   }
 
   .logo-dark {
-    display: none;
+    display: inline-flex;
     width: 10rem;
     overflow: hidden;
-    border-radius: 6px;
-    background: #101a32;
+    border: 1px solid color-mix(in oklch, var(--surface) 12%, transparent);
+    border-radius: 4px;
+    background: var(--navy-strong);
     line-height: 0;
   }
 
@@ -45,14 +50,6 @@ const darkLogo = withBase("/assets/autoports-logo-dark.svg");
     width: 10rem;
     height: auto;
     border-radius: inherit;
-  }
-
-  :global(.dark) .logo-light {
-    display: none;
-  }
-
-  :global(.dark) .logo-dark {
-    display: inline-flex;
   }
 
   @media (max-width: 640px) {

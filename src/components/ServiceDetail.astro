@@ -16,35 +16,47 @@ interface Service {
 const { service } = Astro.props as { service: Service };
 ---
 
-<PageHero title={service.title} description={service.subtitle} image={service.hero} />
+<PageHero
+  title={service.title}
+  description={service.subtitle}
+  image={service.hero}
+  imageAlt={`${service.title} logistics operation handled by Autoports Freight Terminals`}
+  eyebrow="Service capability"
+/>
 
-<section class="stats band-navy section-tight">
-  <div class="container">
-    <h2 class="h2">Operational proof points</h2>
+<section class="service-proof band-dark section-tight">
+  <div class="container proof-inner">
+    <div>
+      <p class="eyebrow">Operating proof</p>
+      <h2 class="h2">{service.headline}</h2>
+    </div>
     <div class="stats-grid">
       {service.stats.map(([value, label]) => (
-        <div class="stat-item">
+        <article class="stat-item">
           <strong>{value}</strong>
           <span>{label}</span>
-        </div>
+        </article>
       ))}
     </div>
   </div>
 </section>
 
-<section class="section">
-  <div class="container grid-2">
-    <div>
-      <p class="eyebrow">Service capability</p>
-      <h2 class="h2">{service.headline}</h2>
+<section class="section service-plan">
+  <div class="container plan-grid">
+    <div class="plan-copy">
+      <p class="eyebrow">How Autoports handles it</p>
+      <h2 class="h2">The service is shaped around risk, timing, cargo condition, and release.</h2>
       <p class="lead">Autoports combines terminal discipline, experienced teams, equipment coordination, and regional partner visibility to keep cargo moving with fewer surprises.</p>
       <a class="button" href={servicePath("contact")}>Discuss this service <ArrowRight size={18} /></a>
     </div>
-    <div class="surface-panel">
-      <h3 class="h3">What we bring</h3>
-      <ul class="split-list">
-        {service.features.map((feature) => <li>{feature}</li>)}
-      </ul>
+    <div class="capability-list" aria-label={`${service.title} capabilities`}>
+      {service.features.map((feature, index) => (
+        <article>
+          <span>{String(index + 1).padStart(2, "0")}</span>
+          <h3>{feature}</h3>
+          <p>Planned with the operational context, documentation path, and handoff points that apply to this shipment.</p>
+        </article>
+      ))}
     </div>
   </div>
 </section>
@@ -52,58 +64,126 @@ const { service } = Astro.props as { service: Service };
 <CtaBand />
 
 <style>
-  .stats .h2 {
-    text-align: center;
+  .proof-inner,
+  .plan-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .service-proof .eyebrow {
+    margin-bottom: 1rem;
   }
 
   .stats-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem;
-    margin-top: 2rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
   }
 
   .stat-item {
-    padding: 1.4rem;
-    border-radius: var(--radius);
-    background: rgb(255 255 255 / 8%);
-    text-align: center;
+    display: grid;
+    gap: 0.65rem;
+    min-height: 9rem;
+    align-content: end;
+    padding: 1rem;
+    border: 1px solid color-mix(in oklch, var(--surface) 16%, transparent);
+    border-radius: var(--radius-tight);
+    background: color-mix(in oklch, var(--surface) 7%, transparent);
   }
 
   .stat-item strong {
     display: block;
-    color: #fff;
-    font-size: clamp(2rem, 4vw, 3.4rem);
-    line-height: 1;
+    color: var(--surface);
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 4vw, 4rem);
     font-weight: 900;
+    line-height: 0.9;
   }
 
   .stat-item span {
-    display: block;
-    margin-top: 0.55rem;
     color: var(--green);
-    font-weight: 850;
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
   }
 
-  .section .lead {
-    margin-block: 1.2rem 1.7rem;
+  .service-plan {
+    background: var(--surface);
   }
 
-  .surface-panel {
+  .plan-copy {
+    position: sticky;
+    top: 7rem;
     display: grid;
-    gap: 1.3rem;
+    gap: 1.2rem;
+  }
+
+  .plan-copy .lead {
+    margin: 0;
+  }
+
+  .plan-copy .button {
+    justify-self: start;
+  }
+
+  .capability-list {
+    display: grid;
+    border-top: 1px solid var(--border);
+  }
+
+  .capability-list article {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: 0.35rem 1rem;
+    padding-block: 1.2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .capability-list span {
+    grid-row: span 2;
+    color: var(--green);
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 900;
+    line-height: 0.9;
+  }
+
+  .capability-list h3,
+  .capability-list p {
+    margin: 0;
+  }
+
+  .capability-list h3 {
+    color: var(--navy-strong);
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    line-height: 1.1;
+  }
+
+  .capability-list p {
+    color: var(--navy-soft);
+    line-height: 1.55;
   }
 
   @media (max-width: 900px) {
-    .stats-grid {
-      grid-template-columns: 1fr 1fr;
+    .proof-inner,
+    .plan-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .plan-copy {
+      position: static;
     }
   }
 
   @media (max-width: 560px) {
     .stats-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .capability-list article {
       grid-template-columns: 1fr;
     }
   }
