@@ -1,0 +1,33 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { withBase } from "@/lib/paths";
+---
+
+<BaseLayout title="Page not found" description="The requested Autoports Freight Terminals page could not be found." noIndex>
+  <section class="not-found container">
+    <h1 class="h1">This route is off manifest</h1>
+    <p class="lead">Return to the main Autoports site or start a new logistics request.</p>
+    <div>
+      <a class="button" href={withBase("/")}>Go home</a>
+      <a class="button button-secondary" href={withBase("/contact")}>Contact Autoports</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: 8rem;
+    text-align: center;
+  }
+
+  .not-found p {
+    margin-block: 1rem 1.5rem;
+  }
+
+  .not-found div {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+</style>

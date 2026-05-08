@@ -1,0 +1,8 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+const target = "https://www.autoportsfreight.com/user-account";
+---
+<BaseLayout title="User account" description="Continue to the current Autoports customer account page." noIndex>
+  <section class="compat container"><h1 class="h1">Continue to your Autoports account</h1><p class="lead">The v1 portal is preserved through the current Webflow account routes.</p><a class="button" href={target}>Open account</a></section><meta http-equiv="refresh" content={`0; url=${target}`} />
+</BaseLayout>
+<style>.compat{padding-block:7rem;text-align:center}.compat p{margin-block:1rem 1.5rem}</style>

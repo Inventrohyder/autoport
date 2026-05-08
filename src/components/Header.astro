@@ -1,0 +1,262 @@
+---
+import { Menu, Moon, Sun } from "lucide-react";
+import Logo from "@/components/Logo.astro";
+import { navItems, services } from "@/data/site";
+import { withBase } from "@/lib/paths";
+
+const currentPath = Astro.url.pathname.replace(Astro.site?.pathname ?? "", "");
+const isActive = (href: string) => {
+  if (href === "/") return currentPath === "/" || currentPath === "";
+  return currentPath.startsWith(href);
+};
+---
+
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <Logo />
+    <nav class="desktop-nav" aria-label="Primary">
+      {navItems.slice(0, 2).map((item) => (
+        <a class:list={["nav-link", { active: isActive(item.href) }]} href={withBase(item.href)}>{item.label}</a>
+      ))}
+      <div class="nav-dropdown">
+        <a class:list={["nav-link", { active: currentPath.includes("services") || services.some((service) => currentPath.includes(service.slug)) }]} href={withBase("/services")}>Services</a>
+        <div class="dropdown-panel" role="menu" aria-label="Services">
+          {services.map((service) => (
+            <a href={withBase(`/${service.slug}`)} role="menuitem">
+              <strong>{service.title}</strong>
+              <span>{service.short}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+      <a class:list={["nav-link", { active: isActive("/insights") }]} href={withBase("/insights")}>Insights</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" data-theme-toggle>
+        <Sun className="sun" size={18} strokeWidth={2.5} />
+        <Moon className="moon" size={18} strokeWidth={2.5} />
+      </button>
+      <a class="button button-dark header-cta" href={withBase("/contact")}>Contact Us</a>
+      <button class="mobile-menu-button" type="button" aria-label="Open menu" data-menu-button>
+        <Menu size={22} strokeWidth={2.4} />
+      </button>
+    </div>
+  </div>
+  <div class="mobile-panel" data-mobile-panel>
+    <nav class="container mobile-nav" aria-label="Mobile primary">
+      {navItems.map((item) => <a href={withBase(item.href)}>{item.label}</a>)}
+      <div class="mobile-services">
+        {services.map((service) => <a href={withBase(`/${service.slug}`)}>{service.title}</a>)}
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const storageKey = "autoports-theme";
+  const doc = document.documentElement;
+  const toggle = document.querySelector("[data-theme-toggle]");
+  const menuButton = document.querySelector("[data-menu-button]");
+  const mobilePanel = document.querySelector("[data-mobile-panel]");
+
+  function applyTheme(theme: string) {
+    doc.classList.toggle("dark", theme === "dark");
+    toggle?.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+    toggle?.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  }
+
+  const saved = localStorage.getItem(storageKey);
+  const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  applyTheme(saved || preferred);
+
+  toggle?.addEventListener("click", () => {
+    const next = doc.classList.contains("dark") ? "light" : "dark";
+    localStorage.setItem(storageKey, next);
+    applyTheme(next);
+  });
+
+  menuButton?.addEventListener("click", () => {
+    const open = mobilePanel?.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--background) 92%, transparent);
+    backdrop-filter: blur(18px);
+  }
+
+  :global(.dark) .site-header {
+    background: color-mix(in srgb, #071024 92%, transparent);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 5.6rem;
+    gap: 1rem;
+  }
+
+  .desktop-nav,
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .nav-link {
+    padding: 0.6rem 0;
+    color: var(--navy-soft);
+    font-weight: 750;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: var(--green);
+  }
+
+  .nav-dropdown {
+    position: relative;
+  }
+
+  .dropdown-panel {
+    position: absolute;
+    top: calc(100% + 1rem);
+    left: 50%;
+    display: grid;
+    width: min(34rem, calc(100vw - 2rem));
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 0.45rem);
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+
+  .nav-dropdown:hover .dropdown-panel,
+  .nav-dropdown:focus-within .dropdown-panel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+  }
+
+  .dropdown-panel a {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.85rem;
+    border-radius: calc(var(--radius) - 2px);
+  }
+
+  .dropdown-panel a:hover {
+    background: var(--surface-alt);
+  }
+
+  .dropdown-panel strong {
+    color: var(--navy-strong);
+  }
+
+  .dropdown-panel span {
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 2.85rem;
+    height: 2.85rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--navy-soft);
+    cursor: pointer;
+    transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+  }
+
+  .theme-toggle:hover,
+  .theme-toggle[aria-pressed="true"] {
+    border-color: color-mix(in srgb, var(--green) 68%, var(--border));
+    background: color-mix(in srgb, var(--green) 16%, var(--surface));
+    color: var(--green);
+  }
+
+  .theme-toggle .moon {
+    display: none;
+  }
+
+  .theme-toggle[aria-pressed="true"] .sun {
+    display: none;
+  }
+
+  .theme-toggle[aria-pressed="true"] .moon {
+    display: block;
+  }
+
+  .mobile-menu-button {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--navy-strong);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .mobile-panel {
+    display: none;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .mobile-nav {
+    display: grid;
+    gap: 0.75rem;
+    padding-block: 1rem 1.4rem;
+  }
+
+  .mobile-nav > a,
+  .mobile-services a {
+    padding: 0.8rem 0;
+    color: var(--navy-strong);
+    font-weight: 800;
+  }
+
+  .mobile-services {
+    display: grid;
+    padding-left: 1rem;
+    border-left: 3px solid var(--green);
+  }
+
+  @media (max-width: 980px) {
+    .desktop-nav,
+    .header-cta {
+      display: none;
+    }
+
+    .mobile-menu-button {
+      display: inline-flex;
+    }
+
+    .header-inner {
+      min-height: 4.8rem;
+    }
+
+    .mobile-panel.open {
+      display: block;
+    }
+  }
+
+</style>

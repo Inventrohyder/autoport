@@ -1,0 +1,8 @@
+---
+import LeadCaptureForm from "@/components/LeadCaptureForm";
+import "@/components/LeadCaptureForm.css";
+
+const { defaultMode = "quote" } = Astro.props;
+---
+
+<LeadCaptureForm defaultMode={defaultMode} client:load />

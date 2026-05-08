@@ -1,0 +1,8 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+const target = "https://www.autoportsfreight.com/access-denied";
+---
+<BaseLayout title="Access denied" description="Continue to the current Autoports account access page." noIndex>
+  <section class="compat container"><h1 class="h1">Access denied</h1><p class="lead">Account access remains managed through the current Webflow auth system.</p><a class="button" href={target}>Open current page</a></section><meta http-equiv="refresh" content={`0; url=${target}`} />
+</BaseLayout>
+<style>.compat{padding-block:7rem;text-align:center}.compat p{margin-block:1rem 1.5rem}</style>

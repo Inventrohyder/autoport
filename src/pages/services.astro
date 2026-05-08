@@ -1,0 +1,126 @@
+---
+import { ArrowRight } from "lucide-react";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import { assets, services } from "@/data/site";
+import { withBase } from "@/lib/paths";
+---
+
+<BaseLayout title="Services" description="Explore Autoports Freight Terminals services including CFS, breakbulk, project logistics, warehousing, and multimodal transport.">
+  <PageHero title="Top-quality services designed for success" description="Autoports aligns terminal services, cargo handling, storage, and regional transport support around the practical requirements of each shipment." image={assets.hero} />
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Explore services</p>
+      <h2 class="h2">Reliable logistics for complex cargo movement</h2>
+      <div class="service-cards">
+        {services.map((service) => (
+          <a class="service-card" href={withBase(`/${service.slug}`)}>
+            <div class="angle-frame"><img src={service.hero} alt="" loading="lazy" /></div>
+            <span>{service.number}</span>
+            <h3>{service.title}</h3>
+            <p>{service.short}</p>
+            <strong>View service <ArrowRight size={17} /></strong>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-navy feature-band">
+    <div class="container grid-2">
+      <div>
+        <p class="eyebrow">Highlighted features</p>
+        <h2 class="h2">Designed for speed, accountability, and regional reach</h2>
+      </div>
+      <ul>
+        <li>Secure handling and storage for cargo in motion.</li>
+        <li>Port-adjacent workflows that reduce avoidable delays.</li>
+        <li>Operational coordination across terminal, warehouse, and transport partners.</li>
+        <li>Modern lead capture to qualify requests before cargo moves.</li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .service-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .service-card {
+    display: grid;
+    gap: 0.85rem;
+    padding: 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .service-card .angle-frame {
+    min-height: 13rem;
+    box-shadow: none;
+  }
+
+  .service-card span {
+    color: var(--green);
+    font-size: 2rem;
+    font-weight: 900;
+  }
+
+  .service-card h3,
+  .service-card p {
+    margin: 0;
+  }
+
+  .service-card h3 {
+    color: var(--navy-strong);
+    font-size: 1.45rem;
+  }
+
+  .service-card p {
+    color: var(--navy-soft);
+    line-height: 1.55;
+  }
+
+  .service-card strong {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    color: var(--green);
+  }
+
+  .feature-band ul {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .feature-band li {
+    padding: 1rem;
+    border-radius: var(--radius);
+    background: rgb(255 255 255 / 8%);
+    font-weight: 750;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 980px) {
+    .service-cards {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .service-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,66 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  align?: "center" | "split";
+}
+
+const { title, description, image, align = "split" } = Astro.props;
+---
+
+<section class:list={["page-hero", { center: align === "center" }]}>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1 class="h1">{title}</h1>
+      <p class="lead">{description}</p>
+    </div>
+    {image && (
+      <div class="angle-frame hero-media">
+        <img src={image} alt="" loading="eager" />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    padding-block: clamp(3.5rem, 8vw, 7rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(22rem, 1.1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  .center .hero-grid {
+    display: block;
+    text-align: center;
+  }
+
+  .hero-copy {
+    display: grid;
+    gap: 1.35rem;
+  }
+
+  .hero-copy .lead {
+    max-width: 52rem;
+    margin: 0;
+  }
+
+  .center .hero-copy {
+    justify-items: center;
+  }
+
+  .hero-media {
+    min-height: clamp(22rem, 42vw, 34rem);
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

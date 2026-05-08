@@ -1,0 +1,75 @@
+---
+import { assets, company } from "@/data/site";
+import { withBase } from "@/lib/paths";
+
+const darkLogo = withBase("/assets/autoports-logo-dark.svg");
+---
+
+<a class="logo" href={withBase("/")} aria-label={`${company.name} home`}>
+  <img class="logo-light" src={assets.logo} alt="Autoports Freight Terminals" />
+  <span class="logo-dark" aria-hidden="true">
+    <img src={darkLogo} alt="" />
+  </span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-width: 10.35rem;
+    transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+  }
+
+  .logo:hover {
+    transform: translateY(-1px);
+  }
+
+  .logo-light {
+    width: 10rem;
+    height: auto;
+  }
+
+  .logo-dark {
+    display: none;
+    width: 10rem;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #101a32;
+    line-height: 0;
+  }
+
+  .logo-dark img {
+    display: block;
+    width: 10rem;
+    height: auto;
+    border-radius: inherit;
+  }
+
+  :global(.dark) .logo-light {
+    display: none;
+  }
+
+  :global(.dark) .logo-dark {
+    display: inline-flex;
+  }
+
+  @media (max-width: 640px) {
+    .logo {
+      min-width: 8.75rem;
+    }
+
+    .logo-light {
+      width: 8.2rem;
+    }
+
+    .logo-dark {
+      width: 8.2rem;
+    }
+
+    .logo-dark img {
+      width: 8.2rem;
+    }
+  }
+</style>

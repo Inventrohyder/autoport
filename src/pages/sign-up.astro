@@ -1,0 +1,8 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+const target = "https://www.autoportsfreight.com/sign-up";
+---
+<BaseLayout title="Sign up" description="Continue to the current Autoports Freight Terminals sign-up page." noIndex>
+  <section class="compat container"><h1 class="h1">Continue to Autoports sign up</h1><p class="lead">The current account system remains available through Webflow.</p><a class="button" href={target}>Open sign up</a></section><meta http-equiv="refresh" content={`0; url=${target}`} />
+</BaseLayout>
+<style>.compat{padding-block:7rem;text-align:center}.compat p{margin-block:1rem 1.5rem}</style>

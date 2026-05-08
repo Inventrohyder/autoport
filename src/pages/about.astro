@@ -1,0 +1,159 @@
+---
+import { CheckCircle2 } from "lucide-react";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import { assets, countries } from "@/data/site";
+---
+
+<BaseLayout title="About" description="Explore Autoports Freight Terminals, its logistics mission, regional reach, and commitment to CFS, warehousing, breakbulk, and transport excellence.">
+  <PageHero title="Explore the roots and goals of our company" description="Autoports Freight Terminals connects port capability, warehousing infrastructure, and East Africa route knowledge into a practical logistics partner for modern cargo owners." image={assets.aboutHero} />
+
+  <section class="milestones band-navy section-tight">
+    <div class="container milestone-grid">
+      <h2 class="h2">Our milestone</h2>
+      <div><strong>12<span>+</span></strong><p>Years of experience</p></div>
+      <div><strong>2K<span>+</span></strong><p>Happy clients</p></div>
+      <div><strong>300<span>+</span></strong><p>Staff force</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      <div>
+        <p class="eyebrow">Vision and mission</p>
+        <h2 class="h2">Building excellence and innovation</h2>
+        <p class="lead">The business is shaped by a straightforward goal: make freight movement more dependable by combining people, systems, facilities, and regional relationships.</p>
+        <div class="values">
+          <article>
+            <h3>Our vision</h3>
+            <p>To be the most preferred and trusted CFS of choice in East Africa.</p>
+          </article>
+          <article>
+            <h3>Our mission</h3>
+            <p>To deliver efficient logistics services through accountable handling, practical technology, and customer-focused operations.</p>
+          </article>
+        </div>
+      </div>
+      <div class="angle-frame about-image">
+        <img src={assets.crane} alt="Crane lifting cargo containers" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section pathways">
+    <div class="container">
+      <p class="eyebrow">Regional pathways</p>
+      <h2 class="h2">Your pathway to exceptional global transport</h2>
+      <div class="country-grid">
+        {countries.map((country) => (
+          <span><CheckCircle2 size={18} /> {country}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .milestone-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(3, minmax(9rem, 0.5fr));
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .milestone-grid strong {
+    color: #fff;
+    font-size: clamp(2.7rem, 5vw, 4.6rem);
+    line-height: 1;
+    font-weight: 900;
+  }
+
+  .milestone-grid strong span {
+    color: var(--green);
+  }
+
+  .milestone-grid p {
+    margin: 0.3rem 0 0;
+    color: rgb(255 255 255 / 78%);
+    font-weight: 800;
+  }
+
+  .values {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .values article {
+    padding: 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .values h3 {
+    margin: 0 0 0.6rem;
+    color: var(--navy-strong);
+  }
+
+  .values p {
+    margin: 0;
+    color: var(--navy-soft);
+    line-height: 1.55;
+  }
+
+  .about-image {
+    min-height: 34rem;
+  }
+
+  .pathways {
+    text-align: center;
+  }
+
+  .pathways .h2 {
+    max-width: 58rem;
+    margin-inline: auto;
+  }
+
+  .country-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin-top: 2rem;
+  }
+
+  .country-grid span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 4.6rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--navy-strong);
+    font-weight: 850;
+  }
+
+  .country-grid svg {
+    color: var(--green);
+  }
+
+  @media (max-width: 960px) {
+    .milestone-grid,
+    .country-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .milestone-grid,
+    .country-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

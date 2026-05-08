@@ -1,0 +1,11 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ServiceDetail from "@/components/ServiceDetail.astro";
+import { services } from "@/data/site";
+
+const service = services.find((item) => item.slug === "multimodal-transport")!;
+---
+
+<BaseLayout title="Multimodal Transport" description={service.short} image={service.hero}>
+  <ServiceDetail service={service} />
+</BaseLayout>

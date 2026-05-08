@@ -1,0 +1,25 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const target = "https://www.autoportsfreight.com/log-in";
+---
+
+<BaseLayout title="Log in" description="Continue to the current Autoports Freight Terminals customer login page." noIndex>
+  <section class="compat container">
+    <h1 class="h1">Continue to the current Autoports login</h1>
+    <p class="lead">The customer portal remains on the existing Webflow auth system for now.</p>
+    <a class="button" href={target}>Open login</a>
+  </section>
+  <meta http-equiv="refresh" content={`0; url=${target}`} />
+</BaseLayout>
+
+<style>
+  .compat {
+    padding-block: 7rem;
+    text-align: center;
+  }
+
+  .compat p {
+    margin-block: 1rem 1.5rem;
+  }
+</style>

@@ -1,0 +1,110 @@
+---
+import { ArrowRight } from "lucide-react";
+import PageHero from "@/components/PageHero.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import { servicePath } from "@/data/site";
+
+interface Service {
+  title: string;
+  subtitle: string;
+  headline: string;
+  hero: string;
+  stats: readonly (readonly [string, string])[];
+  features: readonly string[];
+}
+
+const { service } = Astro.props as { service: Service };
+---
+
+<PageHero title={service.title} description={service.subtitle} image={service.hero} />
+
+<section class="stats band-navy section-tight">
+  <div class="container">
+    <h2 class="h2">Operational proof points</h2>
+    <div class="stats-grid">
+      {service.stats.map(([value, label]) => (
+        <div class="stat-item">
+          <strong>{value}</strong>
+          <span>{label}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-2">
+    <div>
+      <p class="eyebrow">Service capability</p>
+      <h2 class="h2">{service.headline}</h2>
+      <p class="lead">Autoports combines terminal discipline, experienced teams, equipment coordination, and regional partner visibility to keep cargo moving with fewer surprises.</p>
+      <a class="button" href={servicePath("contact")}>Discuss this service <ArrowRight size={18} /></a>
+    </div>
+    <div class="surface-panel">
+      <h3 class="h3">What we bring</h3>
+      <ul class="split-list">
+        {service.features.map((feature) => <li>{feature}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<CtaBand />
+
+<style>
+  .stats .h2 {
+    text-align: center;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .stat-item {
+    padding: 1.4rem;
+    border-radius: var(--radius);
+    background: rgb(255 255 255 / 8%);
+    text-align: center;
+  }
+
+  .stat-item strong {
+    display: block;
+    color: #fff;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1;
+    font-weight: 900;
+  }
+
+  .stat-item span {
+    display: block;
+    margin-top: 0.55rem;
+    color: var(--green);
+    font-weight: 850;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .section .lead {
+    margin-block: 1.2rem 1.7rem;
+  }
+
+  .surface-panel {
+    display: grid;
+    gap: 1.3rem;
+  }
+
+  @media (max-width: 900px) {
+    .stats-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

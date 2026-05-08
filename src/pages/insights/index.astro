@@ -1,0 +1,78 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import { assets } from "@/data/site";
+import { withBase } from "@/lib/paths";
+
+const posts = (await getCollection("insights")).sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
+---
+
+<BaseLayout title="Insights" description="Autoports Freight Terminals insights on CFS, breakbulk, warehousing, and regional logistics planning.">
+  <PageHero title="Operational insights for freight decisions" description="Practical notes for cargo owners, freight teams, and regional operators planning movement through Mombasa and across East Africa." image={assets.projectHero} />
+  <section class="section">
+    <div class="container insight-grid">
+      {posts.map((post) => (
+        <a class="insight-card" href={withBase(`/insights/${post.id}`)}>
+          <span>{post.data.category}</span>
+          <h2>{post.data.title}</h2>
+          <p>{post.data.description}</p>
+          <time datetime={post.data.publishDate.toISOString()}>{post.data.publishDate.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</time>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .insight-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .insight-card {
+    display: grid;
+    gap: 0.9rem;
+    padding: 1.3rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .insight-card span {
+    color: var(--green);
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .insight-card h2,
+  .insight-card p {
+    margin: 0;
+  }
+
+  .insight-card h2 {
+    color: var(--navy-strong);
+    font-size: clamp(1.3rem, 2vw, 1.85rem);
+    line-height: 1.15;
+  }
+
+  .insight-card p,
+  .insight-card time {
+    color: var(--navy-soft);
+    line-height: 1.55;
+  }
+
+  .insight-card time {
+    font-size: 0.85rem;
+    font-weight: 800;
+  }
+
+  @media (max-width: 900px) {
+    .insight-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
