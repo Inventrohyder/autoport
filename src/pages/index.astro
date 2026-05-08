@@ -1,8 +1,8 @@
 ---
 import { ArrowRight, MapPin, Ship, ShieldCheck, Warehouse } from "lucide-react";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import FreightFlowScene from "@/components/FreightFlowScene.astro";
 import LeadCapture from "@/components/LeadCapture.astro";
-import LogisticsScene from "@/components/LogisticsScene.astro";
 import { assets, company, countries, proofSignals, services, supporters, timeline } from "@/data/site";
 import { withBase } from "@/lib/paths";
 
@@ -33,7 +33,6 @@ const movementStages = [
         <div class="angle-frame hero-image" data-image-frame>
           <img src={assets.hero} alt="Container vessel and cranes at a freight terminal" loading="eager" decoding="async" data-safe-image />
           <span class="terminal-scan" aria-hidden="true"></span>
-          <LogisticsScene variant="network" />
           <span class="image-fallback-label" aria-hidden="true">Autoports terminal operations</span>
         </div>
         <div class="manifest-card" aria-label="Autoports operating summary">
@@ -61,6 +60,9 @@ const movementStages = [
           <p>{body}</p>
         </article>
       ))}
+    </div>
+    <div class="container route-motion" data-reveal>
+      <FreightFlowScene variant="network" />
     </div>
   </section>
 
@@ -375,6 +377,10 @@ const movementStages = [
     margin: 0;
     color: var(--navy-soft);
     line-height: 1.6;
+  }
+
+  .route-motion {
+    margin-top: clamp(1.4rem, 4vw, 3rem);
   }
 
   .service-heading {
