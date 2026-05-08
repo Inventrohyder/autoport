@@ -95,6 +95,7 @@ export const supporters = [
     logo: "https://cdn.prod.website-files.com/67225228bdbde66b696d4c58/6731c75e74013549ee0aba8c_dss-logo.png",
     alt: "Diamond Shipping Services logo",
     size: "xwide",
+    darkTreatment: "invert",
   },
   {
     name: "Hapag-Lloyd",
@@ -107,18 +108,21 @@ export const supporters = [
     logo: "https://cdn.prod.website-files.com/67225228bdbde66b696d4c58/6731c9717ddd3e6e498b33cd_msc-logo.svg.png",
     alt: "MSC logo",
     size: "seal-large",
+    darkTreatment: "invert",
   },
   {
     name: "COSCO Shipping",
     logo: "https://cdn.prod.website-files.com/67225228bdbde66b696d4c58/6731c98f831796a6f290a92b_cosco-logo.png",
     alt: "COSCO Shipping logo",
     size: "xwide",
+    darkTreatment: "invert",
   },
   {
     name: "CMA CGM",
     logo: "https://cdn.prod.website-files.com/67225228bdbde66b696d4c58/6731c9a00dc297bd4be4ce63_cma-logo.svg",
     alt: "CMA CGM logo",
     size: "xwide",
+    darkTreatment: "invert",
   },
 ] as const;
 
