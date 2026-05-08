@@ -41,6 +41,8 @@ jobs:
         run: pnpm build
 
       - name: Check local links
+        env:
+          PUBLIC_BASE_PATH: /${{ github.event.repository.name }}/
         run: pnpm links:check
 
       - name: Publish production to gh-pages root
