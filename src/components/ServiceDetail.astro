@@ -5,6 +5,7 @@ import CtaBand from "@/components/CtaBand.astro";
 import { servicePath } from "@/data/site";
 
 interface Service {
+  slug: "cfs" | "breakbulk" | "project-logistics" | "warehousing" | "multimodal-transport";
   title: string;
   subtitle: string;
   headline: string;
@@ -22,6 +23,7 @@ const { service } = Astro.props as { service: Service };
   image={service.hero}
   imageAlt={`${service.title} logistics operation handled by Autoports Freight Terminals`}
   eyebrow="Service capability"
+  scene={service.slug}
 />
 
 <section class="service-proof band-dark section-tight">

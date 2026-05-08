@@ -122,6 +122,27 @@ export const supporters = [
   },
 ] as const;
 
+export const proofSignals = [
+  {
+    label: "Company-reported operating scale",
+    value: "120K TEU capacity, 4.2M TEUs moved, 550K sq ft warehousing",
+    source: "Official Autoports service pages",
+    href: "/cfs",
+  },
+  {
+    label: "Breakbulk capability",
+    value: "Shed 7 & 8, berths 7 & 8, 6,000 MT dry-bulk discharge capability in 24 hours",
+    source: "Official breakbulk page",
+    href: "/breakbulk",
+  },
+  {
+    label: "Public social presence",
+    value: "LinkedIn and Instagram carry the Autoports tagline: Your navigator in the logistics world",
+    source: "LinkedIn and Instagram profiles",
+    href: company.linkedin,
+  },
+] as const;
+
 export const services = [
   {
     number: "01",

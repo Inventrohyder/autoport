@@ -1,4 +1,6 @@
 ---
+import LogisticsScene from "@/components/LogisticsScene.astro";
+
 interface Props {
   title: string;
   description: string;
@@ -6,9 +8,10 @@ interface Props {
   imageAlt?: string;
   align?: "center" | "split";
   eyebrow?: string;
+  scene?: "services" | "cfs" | "breakbulk" | "project-logistics" | "warehousing" | "multimodal-transport" | "about" | "contact" | "insights";
 }
 
-const { title, description, image, imageAlt = "", align = "split", eyebrow = "Autoports Freight Terminals" } = Astro.props;
+const { title, description, image, imageAlt = "", align = "split", eyebrow = "Autoports Freight Terminals", scene } = Astro.props;
 ---
 
 <section class:list={["page-hero", { center: align === "center" }]}>
@@ -21,6 +24,7 @@ const { title, description, image, imageAlt = "", align = "split", eyebrow = "Au
     {image && (
       <div class="angle-frame hero-media" data-image-frame>
         <img src={image} alt={imageAlt} loading="eager" decoding="async" data-safe-image />
+        {scene && <LogisticsScene variant={scene} />}
         <span class="image-fallback-label" aria-hidden="true">{eyebrow}</span>
       </div>
     )}
@@ -107,7 +111,7 @@ const { title, description, image, imageAlt = "", align = "split", eyebrow = "Au
 
   @media (max-width: 520px) {
     .hero-copy .h1 {
-      font-size: clamp(2.65rem, 15vw, 4.35rem);
+      font-size: clamp(2.65rem, 12.5vw, 4.35rem);
     }
   }
 </style>

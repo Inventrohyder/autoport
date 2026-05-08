@@ -21,6 +21,10 @@ export default defineConfig({
   integrations: [react(), mdx(), sitemap()],
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // Three.js is isolated in a lazy scene chunk; keep the warning threshold above that deliberate payload.
+      chunkSizeWarningLimit: 650,
+    },
     resolve: {
       alias: {
         "@": srcDir,

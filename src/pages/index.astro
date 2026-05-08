@@ -2,7 +2,8 @@
 import { ArrowRight, MapPin, Ship, ShieldCheck, Warehouse } from "lucide-react";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import LeadCapture from "@/components/LeadCapture.astro";
-import { assets, company, countries, services, supporters, timeline } from "@/data/site";
+import LogisticsScene from "@/components/LogisticsScene.astro";
+import { assets, company, countries, proofSignals, services, supporters, timeline } from "@/data/site";
 import { withBase } from "@/lib/paths";
 
 const movementStages = [
@@ -32,61 +33,8 @@ const movementStages = [
         <div class="angle-frame hero-image" data-image-frame>
           <img src={assets.hero} alt="Container vessel and cranes at a freight terminal" loading="eager" decoding="async" data-safe-image />
           <span class="terminal-scan" aria-hidden="true"></span>
+          <LogisticsScene variant="network" />
           <span class="image-fallback-label" aria-hidden="true">Autoports terminal operations</span>
-        </div>
-        <div class="freight-motion-board" data-freight-motion aria-hidden="true">
-          <div class="motion-board-head">
-            <span>Route control</span>
-            <strong>Mombasa to region</strong>
-          </div>
-          <svg class="motion-map" viewBox="0 0 420 220" role="presentation" focusable="false">
-            <defs>
-              <filter id="cargo-glow" x="-80%" y="-80%" width="260%" height="260%">
-                <feGaussianBlur stdDeviation="4" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-            <path class="motion-grid-line" d="M30 48H390" />
-            <path class="motion-grid-line" d="M30 110H390" />
-            <path class="motion-grid-line" d="M30 172H390" />
-            <path class="motion-grid-line" d="M74 24V196" />
-            <path class="motion-grid-line" d="M178 24V196" />
-            <path class="motion-grid-line" d="M282 24V196" />
-            <path id="route-main" class="motion-route primary" data-motion-route d="M54 162 C108 118 128 91 174 98 C230 107 239 53 290 62 C335 70 352 106 382 88" />
-            <path id="route-secondary" class="motion-route secondary" data-motion-route d="M78 64 C130 67 139 146 192 145 C236 144 249 112 294 122 C332 130 354 150 376 145" />
-            <path id="route-storage" class="motion-route storage" data-motion-route d="M114 177 C151 177 161 164 193 155 C229 145 251 158 278 171 C303 183 331 176 361 164" />
-            <g class="motion-nodes">
-              <circle class="motion-node" data-motion-node cx="54" cy="162" r="8" />
-              <circle class="motion-node" data-motion-node cx="174" cy="98" r="8" />
-              <circle class="motion-node" data-motion-node cx="290" cy="62" r="8" />
-              <circle class="motion-node" data-motion-node cx="382" cy="88" r="8" />
-              <circle class="motion-node muted" data-motion-node cx="192" cy="145" r="6" />
-              <circle class="motion-node muted" data-motion-node cx="278" cy="171" r="6" />
-            </g>
-            <circle class="motion-cargo cargo-main" r="5.5" filter="url(#cargo-glow)">
-              <animateMotion dur="5.8s" repeatCount="indefinite" rotate="auto">
-                <mpath href="#route-main" />
-              </animateMotion>
-            </circle>
-            <circle class="motion-cargo cargo-secondary" r="4.8" filter="url(#cargo-glow)">
-              <animateMotion dur="6.8s" begin="1.2s" repeatCount="indefinite" rotate="auto">
-                <mpath href="#route-secondary" />
-              </animateMotion>
-            </circle>
-            <circle class="motion-cargo cargo-storage" r="4.2" filter="url(#cargo-glow)">
-              <animateMotion dur="7.4s" begin="2s" repeatCount="indefinite" rotate="auto">
-                <mpath href="#route-storage" />
-              </animateMotion>
-            </circle>
-          </svg>
-          <div class="motion-status" aria-hidden="true">
-            <span><b>CFS release</b><i data-motion-bar></i></span>
-            <span><b>Storage slot</b><i data-motion-bar></i></span>
-            <span><b>Inland handoff</b><i data-motion-bar></i></span>
-          </div>
         </div>
         <div class="manifest-card" aria-label="Autoports operating summary">
           <span>Terminal brief</span>
@@ -157,8 +105,22 @@ const movementStages = [
 
   <section class="section partner-section" id="supporters">
     <div class="container partner-heading">
-      <p class="eyebrow">Industry network</p>
-      <h2 class="h2">Recognized across port, authority, rail, and shipping ecosystems.</h2>
+      <p class="eyebrow">Proof signals</p>
+      <h2 class="h2">Operational proof first, ecosystem visibility second.</h2>
+      <p class="lead">The strongest story is the operating footprint Autoports publishes: port-adjacent CFS work, bulk handling, warehousing technology, and public brand presence.</p>
+    </div>
+    <div class="container proof-signal-grid">
+      {proofSignals.map((signal) => (
+        <a class="proof-signal" href={withBase(signal.href)}>
+          <span>{signal.label}</span>
+          <strong>{signal.value}</strong>
+          <em>{signal.source}</em>
+        </a>
+      ))}
+    </div>
+    <div class="container partner-heading partner-heading-secondary">
+      <p class="eyebrow">Ecosystem visibility</p>
+      <h2 class="h2">Port, authority, rail, and shipping logos displayed by Autoports.</h2>
     </div>
     <div class="container supporter-wall" aria-label="Industry supporters and partners">
       {supporters.map((supporter) => (
@@ -187,57 +149,6 @@ const movementStages = [
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  import { animate, stagger } from "animejs";
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const boards = [...document.querySelectorAll<HTMLElement>("[data-freight-motion]")];
-
-  if (!reduceMotion.matches) {
-    boards.forEach((board) => {
-      const routes = [...board.querySelectorAll<SVGPathElement>("[data-motion-route]")];
-      const nodes = [...board.querySelectorAll<SVGCircleElement>("[data-motion-node]")];
-      const bars = [...board.querySelectorAll<HTMLElement>("[data-motion-bar]")];
-
-      board.style.opacity = "0";
-      routes.forEach((route) => {
-        const length = route.getTotalLength();
-        route.style.strokeDasharray = `${length}`;
-        route.style.strokeDashoffset = `${length}`;
-      });
-
-      animate(board, {
-        opacity: [0, 1],
-        y: [16, 0],
-        duration: 700,
-        ease: "outExpo",
-      });
-
-      animate(routes, {
-        strokeDashoffset: 0,
-        duration: 1600,
-        delay: stagger(170, { start: 180 }),
-        ease: "inOut(3)",
-      });
-
-      animate(nodes, {
-        opacity: [0, 1],
-        scale: [0.55, 1],
-        duration: 720,
-        delay: stagger(90, { start: 540 }),
-        ease: "outBack(1.6)",
-      });
-
-      animate(bars, {
-        scaleX: [0, 1],
-        duration: 980,
-        delay: stagger(140, { start: 780 }),
-        ease: "outExpo",
-      });
-    });
-  }
-</script>
 
 <style>
   .home-hero {
@@ -306,152 +217,17 @@ const movementStages = [
     box-shadow: var(--shadow);
   }
 
-  .freight-motion-board {
-    position: absolute;
-    top: clamp(0.8rem, 2.2vw, 1.15rem);
-    left: clamp(0.8rem, 2.2vw, 1.15rem);
-    z-index: 5;
-    width: min(19rem, calc(100% - 2rem));
-    padding: 0.78rem;
-    border: 1px solid color-mix(in oklch, var(--on-ink) 24%, transparent);
-    border-radius: var(--radius-tight);
-    background:
-      linear-gradient(135deg, color-mix(in oklch, var(--green) 10%, transparent), transparent 62%),
-      color-mix(in oklch, var(--ink-surface) 88%, transparent);
-    box-shadow: 0 18px 42px color-mix(in oklch, oklch(6% 0.02 238) 36%, transparent);
-    color: var(--on-ink);
-    backdrop-filter: blur(8px);
+  .hero-image :global(.scene-hud) {
+    top: clamp(0.85rem, 2vw, 1.15rem);
+    right: auto;
+    bottom: auto;
+    grid-template-columns: 1fr;
+    align-items: start;
+    max-width: min(22rem, calc(100% - 1.7rem));
   }
 
-  .motion-board-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.8rem;
-    padding-bottom: 0.55rem;
-    border-bottom: 1px solid color-mix(in oklch, var(--on-ink) 14%, transparent);
-  }
-
-  .motion-board-head span {
-    color: var(--green);
-    font-size: 0.66rem;
-    font-weight: 900;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .motion-board-head strong {
-    color: color-mix(in oklch, var(--on-ink) 84%, transparent);
-    font-size: 0.74rem;
-    font-weight: 850;
-  }
-
-  .motion-map {
-    display: block;
-    width: 100%;
-    margin-top: 0.45rem;
-    overflow: visible;
-  }
-
-  .motion-grid-line {
-    fill: none;
-    stroke: color-mix(in oklch, var(--on-ink) 10%, transparent);
-    stroke-width: 1;
-    vector-effect: non-scaling-stroke;
-  }
-
-  .motion-route {
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 4;
-    vector-effect: non-scaling-stroke;
-  }
-
-  .motion-route.primary {
-    stroke: var(--green);
-  }
-
-  .motion-route.secondary {
-    stroke: color-mix(in oklch, var(--accent) 88%, var(--green));
-    opacity: 0.86;
-  }
-
-  .motion-route.storage {
-    stroke: color-mix(in oklch, var(--on-ink) 58%, var(--green));
-    opacity: 0.56;
-  }
-
-  .motion-node {
-    fill: var(--ink-surface);
-    stroke: var(--green);
-    stroke-width: 3;
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-
-  .motion-node.muted {
-    stroke: var(--accent);
-    opacity: 0.82;
-  }
-
-  .motion-cargo {
-    fill: var(--green);
-    opacity: 0.98;
-  }
-
-  .cargo-secondary {
-    fill: var(--accent);
-  }
-
-  .cargo-storage {
-    fill: var(--on-ink);
-    opacity: 0.74;
-  }
-
-  .motion-status {
-    display: grid;
-    gap: 0.42rem;
-    padding-top: 0.3rem;
-  }
-
-  .motion-status span {
-    display: grid;
-    grid-template-columns: minmax(6rem, auto) minmax(4rem, 1fr) auto;
-    gap: 0.65rem;
-    align-items: center;
-    color: color-mix(in oklch, var(--on-ink) 74%, transparent);
-    font-size: 0.68rem;
-    font-weight: 850;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .motion-status b {
-    grid-column: 1;
-    font: inherit;
-  }
-
-  .motion-status i {
-    display: block;
-    grid-column: 2;
-    grid-row: 1;
-    height: 0.2rem;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--green), var(--accent));
-    transform: scaleX(0);
-    transform-origin: left;
-  }
-
-  .motion-status span::after {
-    content: "";
-    grid-column: 3;
-    grid-row: 1;
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 999px;
-    background: var(--green);
-    box-shadow: 0 0 0 0 color-mix(in oklch, var(--green) 34%, transparent);
+  .hero-image :global(.scene-metrics) {
+    justify-content: flex-start;
   }
 
   .terminal-scan {
@@ -713,6 +489,58 @@ const movementStages = [
     max-width: 70rem;
   }
 
+  .partner-heading .lead {
+    margin: 1rem 0 0;
+  }
+
+  .partner-heading-secondary {
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .proof-signal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .proof-signal {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    min-height: 12.5rem;
+    padding: clamp(1rem, 2vw, 1.35rem);
+    border: 1px solid var(--partner-rule);
+    border-radius: var(--radius-tight);
+    background:
+      linear-gradient(135deg, color-mix(in oklch, var(--green) 9%, transparent), transparent 58%),
+      color-mix(in oklch, var(--surface) 76%, transparent);
+  }
+
+  .proof-signal span,
+  .proof-signal em {
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .proof-signal span {
+    color: var(--green);
+  }
+
+  .proof-signal strong {
+    color: var(--partner-ink);
+    font-size: clamp(1.1rem, 1.4vw, 1.35rem);
+    line-height: 1.18;
+  }
+
+  .proof-signal em {
+    align-self: end;
+    color: var(--partner-muted);
+    font-style: normal;
+  }
+
   .supporter-wall {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(9.25rem, 1fr));
@@ -852,6 +680,10 @@ const movementStages = [
       grid-template-columns: 1fr 1fr;
     }
 
+    .proof-signal-grid {
+      grid-template-columns: 1fr;
+    }
+
     .route-map article:nth-child(2n) {
       border-inline-end: 0;
     }
@@ -907,18 +739,6 @@ const movementStages = [
       height: clamp(24rem, 70vw, 34rem);
     }
 
-    .freight-motion-board {
-      top: 0.72rem;
-      left: 0.72rem;
-      width: min(15.5rem, calc(100% - 1.44rem));
-      padding: 0.62rem;
-    }
-
-    .motion-board-head strong,
-    .motion-status {
-      display: none;
-    }
-
     .supporter-wall {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       margin-inline: -1rem;
@@ -947,23 +767,6 @@ const movementStages = [
       transition: none;
     }
 
-    .freight-motion-board {
-      opacity: 1 !important;
-      transform: none !important;
-    }
-
-    .motion-route {
-      stroke-dasharray: none !important;
-      stroke-dashoffset: 0 !important;
-    }
-
-    .motion-cargo {
-      display: none;
-    }
-
-    .motion-status i {
-      transform: scaleX(1);
-    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -979,25 +782,6 @@ const movementStages = [
       animation: route-flow 3.4s linear infinite;
     }
 
-    .motion-node {
-      animation: node-heartbeat 3.8s var(--ease-quart) infinite;
-    }
-
-    .motion-node:nth-child(2) {
-      animation-delay: 420ms;
-    }
-
-    .motion-node:nth-child(3) {
-      animation-delay: 840ms;
-    }
-
-    .motion-node:nth-child(4) {
-      animation-delay: 1260ms;
-    }
-
-    .motion-status span::after {
-      animation: signal-pulse 2.8s var(--ease-quart) infinite;
-    }
   }
 
   @keyframes terminal-scan {
@@ -1038,17 +822,4 @@ const movementStages = [
     }
   }
 
-  @keyframes node-heartbeat {
-    0%,
-    72%,
-    100% {
-      filter: drop-shadow(0 0 0 color-mix(in oklch, var(--green) 0%, transparent));
-      transform: scale(1);
-    }
-
-    82% {
-      filter: drop-shadow(0 0 0.65rem color-mix(in oklch, var(--green) 62%, transparent));
-      transform: scale(1.18);
-    }
-  }
 </style>
