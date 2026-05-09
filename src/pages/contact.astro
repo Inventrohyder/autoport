@@ -3,6 +3,7 @@ import { Clock, ExternalLink, Mail, MapPin, PhoneCall } from "lucide-react";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHero from "@/components/PageHero.astro";
 import LeadCapture from "@/components/LeadCapture.astro";
+import FreightFlowScene from "@/components/FreightFlowScene.astro";
 import { assets, company } from "@/data/site";
 ---
 
@@ -21,6 +22,9 @@ import { assets, company } from "@/data/site";
       <div class="contact-copy">
         <p class="eyebrow">Request channels</p>
         <h2 class="h2">Reach the team without losing operational context.</h2>
+        <div class="contact-flow" aria-label="Cargo request flow animation">
+          <FreightFlowScene variant="contact" />
+        </div>
         <div class="contact-cards">
           <article><Mail size={22} /><h3>Email</h3><a href={`mailto:${company.email}`}>{company.email}</a></article>
           <article><PhoneCall size={22} /><h3>Phone</h3><a href={company.phoneHref}>{company.phone}</a></article>
@@ -52,6 +56,10 @@ import { assets, company } from "@/data/site";
   .contact-copy {
     display: grid;
     gap: 1.2rem;
+  }
+
+  .contact-flow :global(.freight-flow-scene) {
+    min-height: clamp(22rem, 28vw, 24rem);
   }
 
   .contact-cards {
@@ -107,6 +115,10 @@ import { assets, company } from "@/data/site";
   }
 
   @media (max-width: 620px) {
+    .contact-flow :global(.freight-flow-scene) {
+      min-height: 30rem;
+    }
+
     .contact-cards article {
       grid-template-columns: 1fr;
     }

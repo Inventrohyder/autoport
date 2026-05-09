@@ -13,46 +13,94 @@ interface Props {
   variant?: FlowVariant;
 }
 
-const flowCopy: Record<FlowVariant, { eyebrow: string; title: string; stages: string[] }> = {
+const flowCopy: Record<FlowVariant, { eyebrow: string; title: string; summary: string; stages: { label: string; detail: string }[] }> = {
   network: {
     eyebrow: "Live movement logic",
     title: "Berth to regional dispatch",
-    stages: ["Berth", "CFS", "Storage", "Dispatch"],
+    summary: "One shipment is followed through the decisions Autoports controls before the cargo leaves Mombasa.",
+    stages: [
+      { label: "Berth", detail: "Arrival context" },
+      { label: "CFS", detail: "Gate and docs" },
+      { label: "Storage", detail: "Slot discipline" },
+      { label: "Dispatch", detail: "Route handoff" },
+    ],
   },
   services: {
     eyebrow: "Service choreography",
     title: "One path, five operating desks",
-    stages: ["CFS", "Bulk", "Project", "Warehouse"],
+    summary: "The service lines behave like a chain, not a catalogue: each desk inherits the cargo state from the one before it.",
+    stages: [
+      { label: "CFS", detail: "Release control" },
+      { label: "Bulk", detail: "Lift planning" },
+      { label: "Project", detail: "Route risk" },
+      { label: "Warehouse", detail: "Inventory state" },
+    ],
   },
   cfs: {
     eyebrow: "CFS release path",
     title: "Gate check to final release",
-    stages: ["Gate", "Yard", "Docs", "Release"],
+    summary: "CFS motion is about removing uncertainty: entry, yard position, document readiness, release.",
+    stages: [
+      { label: "Gate", detail: "Entry record" },
+      { label: "Yard", detail: "Secure position" },
+      { label: "Docs", detail: "Release file" },
+      { label: "Release", detail: "Exit clearance" },
+    ],
   },
   breakbulk: {
     eyebrow: "Breakbulk lift plan",
     title: "Shed, lift, survey, handoff",
-    stages: ["Berth", "Shed", "Lift", "Handoff"],
+    summary: "The breakbulk scene focuses on lift order, cargo condition, and the handoff out of shed 7 and 8 workflows.",
+    stages: [
+      { label: "Berth", detail: "Vessel context" },
+      { label: "Shed", detail: "Staging bay" },
+      { label: "Lift", detail: "Equipment move" },
+      { label: "Handoff", detail: "Next carrier" },
+    ],
   },
   "project-logistics": {
     eyebrow: "Project cargo controls",
     title: "Route risk resolved before movement",
-    stages: ["Survey", "Permit", "Escort", "Delivery"],
+    summary: "Project cargo animation tracks the planning work that must happen before the visible transport begins.",
+    stages: [
+      { label: "Survey", detail: "Cargo profile" },
+      { label: "Permit", detail: "Authority path" },
+      { label: "Escort", detail: "Movement control" },
+      { label: "Delivery", detail: "Milestone close" },
+    ],
   },
   warehousing: {
     eyebrow: "Warehouse visibility",
     title: "Receive, rack, scan, release",
-    stages: ["Receive", "Rack", "Scan", "Release"],
+    summary: "Warehouse motion turns storage from a static claim into an inventory path with scan and release states.",
+    stages: [
+      { label: "Receive", detail: "Inbound count" },
+      { label: "Rack", detail: "Slot allocation" },
+      { label: "Scan", detail: "WMS signal" },
+      { label: "Release", detail: "Outbound order" },
+    ],
   },
   "multimodal-transport": {
     eyebrow: "Transport mix",
     title: "Port to inland route control",
-    stages: ["Port", "Road", "Rail", "Border"],
+    summary: "Multimodal movement is shown as a route mix with one cargo state carried across transport modes.",
+    stages: [
+      { label: "Port", detail: "Origin state" },
+      { label: "Road", detail: "Carrier leg" },
+      { label: "Rail", detail: "Mode option" },
+      { label: "Border", detail: "Regional close" },
+    ],
   },
   contact: {
     eyebrow: "Request flow",
     title: "Cargo detail becomes an action plan",
-    stages: ["Cargo", "Route", "Timing", "Reply"],
+    summary: "The request desk asks for only what changes the plan: cargo, route, timing, and the response path.",
+    stages: [
+      { label: "Cargo", detail: "Service facts" },
+      { label: "Route", detail: "Origin to destination" },
+      { label: "Timing", detail: "Deadline risk" },
+      { label: "Reply", detail: "Next action" },
+    ],
   },
 };
 
@@ -61,16 +109,28 @@ const copy = flowCopy[variant];
 ---
 
 <div class:list={["freight-flow-scene", `flow-${variant}`]} data-freight-flow data-flow-variant={variant}>
-  <canvas data-flow-canvas></canvas>
+  <canvas data-flow-canvas aria-hidden="true"></canvas>
   <svg class="flow-line" viewBox="0 0 100 56" aria-hidden="true" focusable="false">
     <path data-flow-path d="M 9 39 C 25 24 35 24 44 31 S 66 45 91 20" />
   </svg>
+  <div class="flow-status" data-flow-item>
+    <span>Active desk</span>
+    <strong data-flow-current>{copy.stages[0].label}</strong>
+  </div>
   <div class="flow-copy">
     <span data-flow-item>{copy.eyebrow}</span>
     <strong data-flow-item>{copy.title}</strong>
+    <p data-flow-item>{copy.summary}</p>
   </div>
   <ol class="flow-stages" aria-label={`${copy.title} stages`}>
-    {copy.stages.map((stage) => <li data-flow-item>{stage}</li>)}
+    {copy.stages.map((stage, index) => (
+      <li>
+        <button type="button" data-flow-item data-flow-stage={index} aria-pressed={index === 0 ? "true" : "false"}>
+          <span>{stage.label}</span>
+          <small>{stage.detail}</small>
+        </button>
+      </li>
+    ))}
   </ol>
 </div>
 
@@ -141,14 +201,42 @@ const copy = flowCopy[variant];
     filter: drop-shadow(0 0 14px color-mix(in oklch, var(--green) 36%, transparent));
   }
 
+  .flow-status {
+    position: absolute;
+    top: clamp(1rem, 2.4vw, 1.6rem);
+    right: clamp(1rem, 2.8vw, 2rem);
+    z-index: 4;
+    display: grid;
+    min-width: min(13rem, calc(100% - 2rem));
+    gap: 0.2rem;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid color-mix(in oklch, var(--green) 42%, transparent);
+    border-radius: var(--radius-tight);
+    background: color-mix(in oklch, var(--ink-surface) 82%, transparent);
+  }
+
+  .flow-status span {
+    color: color-mix(in oklch, var(--on-ink) 62%, transparent);
+    font-size: 0.64rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .flow-status strong {
+    color: var(--on-ink);
+    font-size: 1rem;
+    line-height: 1;
+  }
+
   .flow-copy {
     position: absolute;
     left: clamp(1rem, 3vw, 2rem);
-    bottom: clamp(5.2rem, 8vw, 6.5rem);
+    bottom: clamp(6.4rem, 10vw, 8.2rem);
     z-index: 4;
     display: grid;
     gap: 0.4rem;
-    max-width: min(29rem, calc(100% - 2rem));
+    max-width: min(33rem, calc(100% - 2rem));
   }
 
   .flow-copy span {
@@ -167,6 +255,14 @@ const copy = flowCopy[variant];
     text-wrap: balance;
   }
 
+  .flow-copy p {
+    max-width: 40rem;
+    margin: 0.2rem 0 0;
+    color: color-mix(in oklch, var(--on-ink) 72%, transparent);
+    font-size: clamp(0.88rem, 1.5vw, 1rem);
+    line-height: 1.48;
+  }
+
   .flow-stages {
     position: absolute;
     right: clamp(1rem, 3vw, 2rem);
@@ -183,6 +279,14 @@ const copy = flowCopy[variant];
 
   .flow-stages li {
     min-width: 0;
+  }
+
+  .flow-stages button {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    min-height: 4.8rem;
+    gap: 0.24rem;
     padding: 0.7rem 0.78rem;
     border: 1px solid color-mix(in oklch, var(--on-ink) 18%, transparent);
     border-radius: var(--radius-tight);
@@ -191,22 +295,76 @@ const copy = flowCopy[variant];
     font-size: 0.72rem;
     font-weight: 900;
     letter-spacing: 0.08em;
+    text-align: left;
     text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      border-color 220ms var(--ease-quart),
+      background 220ms var(--ease-quart),
+      color 220ms var(--ease-quart),
+      transform 220ms var(--ease-quart);
   }
 
-  .flow-stages li.is-active {
+  .flow-stages button:hover {
+    transform: translateY(-2px);
+  }
+
+  .flow-stages span,
+  .flow-stages small {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .flow-stages small {
+    color: color-mix(in oklch, var(--on-ink) 58%, transparent);
+    font-size: 0.62rem;
+    font-weight: 850;
+    letter-spacing: 0.06em;
+  }
+
+  .flow-stages button.is-active {
     border-color: color-mix(in oklch, var(--green) 68%, transparent);
+    background: color-mix(in oklch, var(--green) 13%, var(--ink-surface));
     color: var(--on-ink);
     box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--green) 28%, transparent);
   }
 
+  .flow-stages button.is-active small {
+    color: color-mix(in oklch, var(--on-ink) 72%, transparent);
+  }
+
   @media (max-width: 700px) {
     .freight-flow-scene {
-      min-height: 26rem;
+      min-height: 30rem;
     }
 
     .flow-copy {
-      bottom: 7.8rem;
+      top: 6.3rem;
+      bottom: auto;
+      gap: 0.32rem;
+    }
+
+    .flow-copy p {
+      display: none;
+    }
+
+    .flow-copy strong {
+      max-width: 15rem;
+      font-size: clamp(1.45rem, 7vw, 2.05rem);
+      line-height: 0.98;
+    }
+
+    .flow-status {
+      right: clamp(1rem, 3vw, 2rem);
+      left: clamp(1rem, 3vw, 2rem);
+      min-width: 0;
+    }
+
+    .flow-stages button {
+      min-height: 4.35rem;
+      padding: 0.65rem;
     }
 
     .flow-stages {

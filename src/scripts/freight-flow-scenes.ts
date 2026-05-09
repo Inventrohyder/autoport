@@ -30,7 +30,7 @@ type FlowRuntime = {
   token: THREE.Group;
   route: THREE.CatmullRomCurve3;
   nodes: THREE.Group[];
-  scanners: THREE.Object3D[];
+  actors: Record<string, THREE.Object3D>;
 };
 
 const initialized = new WeakSet<HTMLElement>();
@@ -197,7 +197,7 @@ function makeToken(color: number) {
   return token;
 }
 
-function addYard(parent: THREE.Group, config: FlowConfig) {
+function addYard(parent: THREE.Group, config: FlowConfig, actors: Record<string, THREE.Object3D>) {
   const colors = [palette.blue, palette.green, palette.amber, palette.orange, palette.teal, palette.steel];
   for (let row = 0; row < 4; row += 1) {
     for (let stack = 0; stack < 3; stack += 1) {
@@ -205,14 +205,16 @@ function addYard(parent: THREE.Group, config: FlowConfig) {
     }
   }
   box(parent, -3.08, 0.06, 1.02, 1.55, 0.06, 0.82, palette.blue, 0.26);
-  box(parent, 1.35, 0.08, -0.1, 1.9, 0.1, 0.9, config.accentColor, 0.18);
+  actors.gate = box(parent, -3.85, 0.22, 0.75, 0.08, 0.42, 1.18, palette.green, 0.68);
+  actors.scan = box(parent, 1.35, 0.08, -0.1, 1.9, 0.1, 0.9, config.accentColor, 0.18);
 }
 
-function addBreakbulk(parent: THREE.Group) {
+function addBreakbulk(parent: THREE.Group, actors: Record<string, THREE.Object3D>) {
   box(parent, -1.65, 0.76, 0.4, 0.08, 1.35, 0.08, palette.steel, 0.8);
   box(parent, -0.92, 1.38, 0.4, 1.46, 0.08, 0.08, palette.amber, 0.9);
   line(parent, [new THREE.Vector3(-0.45, 1.35, 0.4), new THREE.Vector3(-0.45, 0.55, 0.15)], palette.white, 0.74);
-  box(parent, -0.45, 0.33, 0.15, 0.78, 0.38, 0.62, palette.orange, 0.9);
+  actors.liftCrate = box(parent, -0.45, 0.33, 0.15, 0.78, 0.38, 0.62, palette.orange, 0.9);
+  actors.liftBeam = box(parent, -0.45, 0.58, 0.15, 0.92, 0.04, 0.04, palette.amber, 0.86);
   for (let index = 0; index < 3; index += 1) {
     const cone = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.24, 20), material(palette.amber, 0.74));
     cone.position.set(1.3 + index * 0.54, 0.16, -0.7 + index * 0.18);
@@ -220,33 +222,36 @@ function addBreakbulk(parent: THREE.Group) {
   }
 }
 
-function addWarehouse(parent: THREE.Group) {
+function addWarehouse(parent: THREE.Group, actors: Record<string, THREE.Object3D>) {
   for (let aisle = 0; aisle < 3; aisle += 1) {
     for (let bay = 0; bay < 6; bay += 1) {
       box(parent, -2.25 + bay * 0.65, 0.34, 0.8 - aisle * 0.55, 0.35, 0.65, 0.12, bay % 2 ? palette.green : palette.amber, 0.55);
       box(parent, -2.25 + bay * 0.65, 0.11, 1.04 - aisle * 0.55, 0.34, 0.2, 0.26, palette.steel, 0.72);
     }
   }
-  box(parent, 0.2, 0.52, -0.1, 0.05, 1.1, 2.2, palette.greenSoft, 0.18);
+  actors.scan = box(parent, 0.2, 0.52, -0.1, 0.05, 1.1, 2.2, palette.greenSoft, 0.18);
+  actors.pickFace = box(parent, 2.35, 0.24, -0.78, 0.7, 0.42, 0.18, palette.green, 0.42);
 }
 
-function addTransport(parent: THREE.Group) {
+function addTransport(parent: THREE.Group, actors: Record<string, THREE.Object3D>) {
   line(parent, [new THREE.Vector3(-3.2, 0.06, 0.35), new THREE.Vector3(3.25, 0.06, -0.95)], palette.steel, 0.72);
   line(parent, [new THREE.Vector3(-3.25, 0.06, 0.68), new THREE.Vector3(3.2, 0.06, -0.62)], palette.steel, 0.72);
   for (let index = 0; index < 7; index += 1) {
     box(parent, -2.9 + index * 0.86, 0.04, 0.44 - index * 0.18, 0.08, 0.06, 0.64, palette.steel, 0.5);
   }
+  actors.routeMarker = box(parent, -0.25, 0.12, -0.02, 0.46, 0.1, 0.46, palette.green, 0.46);
 }
 
-function addContact(parent: THREE.Group) {
+function addContact(parent: THREE.Group, actors: Record<string, THREE.Object3D>) {
   for (let index = 0; index < 4; index += 1) {
     box(parent, -2.7 + index * 1.15, 0.08, 0.75 - index * 0.35, 0.58, 0.06, 0.78, index === 2 ? palette.amber : palette.white, 0.72);
   }
-  box(parent, 2.75, 0.34, -1.0, 0.72, 0.58, 0.72, palette.green, 0.38);
+  actors.reply = box(parent, 2.75, 0.34, -1.0, 0.72, 0.58, 0.72, palette.green, 0.38);
 }
 
 function buildFlow(config: FlowConfig): FlowRuntime {
   const root = new THREE.Group();
+  const actors: Record<string, THREE.Object3D> = {};
 
   const grid = new THREE.GridHelper(7.7, 12, palette.green, palette.white);
   const materials = Array.isArray(grid.material) ? grid.material : [grid.material];
@@ -261,12 +266,12 @@ function buildFlow(config: FlowConfig): FlowRuntime {
   slab.position.y = -0.02;
   root.add(slab);
 
-  if (config.mode === "yard" || config.mode === "network") addYard(root, config);
-  if (config.mode === "breakbulk") addBreakbulk(root);
-  if (config.mode === "warehouse") addWarehouse(root);
-  if (config.mode === "transport") addTransport(root);
-  if (config.mode === "project") addTransport(root);
-  if (config.mode === "contact") addContact(root);
+  if (config.mode === "yard" || config.mode === "network") addYard(root, config, actors);
+  if (config.mode === "breakbulk") addBreakbulk(root, actors);
+  if (config.mode === "warehouse") addWarehouse(root, actors);
+  if (config.mode === "transport") addTransport(root, actors);
+  if (config.mode === "project") addTransport(root, actors);
+  if (config.mode === "contact") addContact(root, actors);
 
   const route = new THREE.CatmullRomCurve3(config.nodes.map((item, index) => {
     const lift = index === 1 ? 0.12 : 0.08;
@@ -277,7 +282,7 @@ function buildFlow(config: FlowConfig): FlowRuntime {
   const token = makeToken(config.cargoColor);
   root.add(token);
 
-  return { root, token, route, nodes, scanners: [] };
+  return { root, token, route, nodes, actors };
 }
 
 function initScene(element: HTMLElement) {
@@ -312,14 +317,19 @@ function initScene(element: HTMLElement) {
   flow.root.scale.setScalar(0.92);
   scene.add(flow.root);
 
-  const stageItems = [...element.querySelectorAll<HTMLElement>(".flow-stages li")];
+  const stageItems = [...element.querySelectorAll<HTMLButtonElement>("[data-flow-stage]")];
+  const currentStage = element.querySelector<HTMLElement>("[data-flow-current]");
   const drawPath = element.querySelector<SVGPathElement>("[data-flow-path]");
   const reduced = reducedMotion.matches;
   let width = 1;
   let height = 1;
   let visible = true;
   let activeStage = -1;
+  let currentT = reduced ? 0.62 : 0;
+  let manualUntil = 0;
   const startTime = performance.now();
+  const manualProgress = { value: currentT };
+  const pointer = { x: 0, y: 0 };
 
   function resize() {
     const rect = element.getBoundingClientRect();
@@ -334,7 +344,23 @@ function initScene(element: HTMLElement) {
   function setActiveStage(stage: number) {
     if (stage === activeStage) return;
     activeStage = stage;
-    stageItems.forEach((item, index) => item.classList.toggle("is-active", index === stage));
+    stageItems.forEach((item, index) => {
+      const active = index === stage;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+    if (currentStage) currentStage.textContent = stageItems[stage]?.querySelector("span")?.textContent ?? "";
+  }
+
+  function seekStage(stage: number) {
+    const target = Math.min(0.92, stage / stageItems.length + 0.12);
+    manualProgress.value = currentT;
+    manualUntil = performance.now() + 4200;
+    animate(manualProgress, {
+      value: target,
+      duration: 900,
+      ease: "outExpo",
+    });
   }
 
   const resizeObserver = new ResizeObserver(resize);
@@ -346,6 +372,22 @@ function initScene(element: HTMLElement) {
     if (visible) requestAnimationFrame(render);
   }, { threshold: 0.05 });
   observer.observe(element);
+
+  stageItems.forEach((item, index) => {
+    item.addEventListener("click", () => seekStage(index));
+  });
+
+  element.addEventListener("pointermove", (event) => {
+    if (reduced) return;
+    const rect = element.getBoundingClientRect();
+    pointer.x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+    pointer.y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+  });
+
+  element.addEventListener("pointerleave", () => {
+    pointer.x = 0;
+    pointer.y = 0;
+  });
 
   const intro = { value: reduced ? 1 : 0 };
   if (!reduced) {
@@ -383,22 +425,54 @@ function initScene(element: HTMLElement) {
 
   function render() {
     if (!visible && !reduced) return;
+    const now = performance.now();
     const elapsed = (performance.now() - startTime) / 1000;
-    const t = reduced ? 0.62 : (elapsed * 0.105) % 1;
+    const t = reduced ? 0.62 : (now < manualUntil ? manualProgress.value : (elapsed * 0.105) % 1);
+    currentT = t;
     const point = flow.route.getPointAt(t);
     const tangent = flow.route.getTangentAt(t);
     flow.token.position.copy(point);
     flow.token.position.y += 0.14;
     flow.token.rotation.y = Math.atan2(tangent.x, tangent.z);
-    flow.root.rotation.y = Math.sin(elapsed * 0.12) * 0.035;
+    flow.root.rotation.x = pointer.y * 0.035;
+    flow.root.rotation.y = Math.sin(elapsed * 0.12) * 0.035 + pointer.x * 0.055;
 
     const stage = Math.min(3, Math.floor(t * 4));
+    const segmentProgress = t * 4 - stage;
     setActiveStage(stage);
 
     flow.nodes.forEach((nodeGroup, index) => {
       const pulse = reduced ? 1 : 1 + Math.sin(elapsed * 2 + index * 0.8) * 0.06;
       nodeGroup.scale.setScalar(index === stage ? pulse + 0.08 : pulse);
     });
+
+    const scan = flow.actors.scan;
+    if (scan) {
+      scan.position.x = -2.2 + segmentProgress * 4.4;
+      scan.scale.y = stage === 2 ? 1.28 : 1;
+    }
+
+    const gate = flow.actors.gate;
+    if (gate) gate.rotation.y = stage > 0 ? 0.58 : 0;
+
+    const liftCrate = flow.actors.liftCrate;
+    if (liftCrate) liftCrate.position.y = stage === 2 ? 0.5 + Math.sin(segmentProgress * Math.PI) * 0.42 : 0.33;
+
+    const liftBeam = flow.actors.liftBeam;
+    if (liftBeam) liftBeam.position.y = liftCrate ? liftCrate.position.y + 0.25 : 0.58;
+
+    const routeMarker = flow.actors.routeMarker;
+    if (routeMarker) {
+      routeMarker.position.x = -2.25 + t * 4.7;
+      routeMarker.position.z = 0.34 - t * 1.12;
+      routeMarker.scale.setScalar(stage >= 1 ? 1.08 : 0.88);
+    }
+
+    const reply = flow.actors.reply;
+    if (reply) reply.scale.setScalar(stage === 3 ? 1.1 + Math.sin(elapsed * 4) * 0.04 : 0.9);
+
+    const pickFace = flow.actors.pickFace;
+    if (pickFace) pickFace.scale.y = stage === 3 ? 1.35 : 1;
 
     renderer.render(scene, camera);
     if (!reduced) requestAnimationFrame(render);

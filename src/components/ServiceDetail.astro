@@ -194,6 +194,10 @@ const { service } = Astro.props as { service: Service };
   }
 
   @media (max-width: 560px) {
+    .proof-flow :global(.freight-flow-scene) {
+      min-height: 30rem;
+    }
+
     .stats-grid {
       grid-template-columns: 1fr;
     }

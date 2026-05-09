@@ -54,14 +54,14 @@ const movementStages = [
     </div>
     <div class="container route-map">
       {movementStages.map(([number, title, body], index) => (
-        <article data-reveal style={`--reveal-delay: ${index * 80}ms`}>
+        <article style={`--reveal-delay: ${index * 80}ms`}>
           <span>{number}</span>
           <h3>{title}</h3>
           <p>{body}</p>
         </article>
       ))}
     </div>
-    <div class="container route-motion" data-reveal>
+    <div class="container route-motion">
       <FreightFlowScene variant="network" />
     </div>
   </section>

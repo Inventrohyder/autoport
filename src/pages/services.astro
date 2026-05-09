@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHero from "@/components/PageHero.astro";
 import CtaBand from "@/components/CtaBand.astro";
+import FreightFlowScene from "@/components/FreightFlowScene.astro";
 import { assets, services } from "@/data/site";
 import { withBase } from "@/lib/paths";
 ---
@@ -16,6 +17,17 @@ import { withBase } from "@/lib/paths";
     eyebrow="Operations"
     scene="services"
   />
+
+  <section class="section-tight service-motion band-dark" aria-labelledby="service-motion-title">
+    <div class="container service-motion-grid">
+      <div>
+        <p class="eyebrow">Control sequence</p>
+        <h2 class="h2" id="service-motion-title">The work is the handoff between service desks.</h2>
+        <p class="lead">The motion here is the service model: CFS release context can become breakbulk handling, project planning, warehousing, or transport coordination without losing the cargo state.</p>
+      </div>
+      <FreightFlowScene variant="services" />
+    </div>
+  </section>
 
   <section class="section service-index">
     <div class="container index-heading">
@@ -64,6 +76,17 @@ import { withBase } from "@/lib/paths";
 <style>
   .service-index {
     background: var(--surface);
+  }
+
+  .service-motion-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  .service-motion-grid .lead {
+    margin: 1.1rem 0 0;
   }
 
   .index-heading,
@@ -156,6 +179,7 @@ import { withBase } from "@/lib/paths";
   }
 
   @media (max-width: 980px) {
+    .service-motion-grid,
     .index-heading,
     .feature-grid {
       grid-template-columns: 1fr;
